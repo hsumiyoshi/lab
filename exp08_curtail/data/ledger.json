@@ -317,5 +317,16 @@
    "always_none": "なし",
    "persistence": "当日指示予定"
   }
+ },
+ "2026-11-30": {
+  "actual": "なし",
+  "hit": {
+   "always_none": true,
+   "persistence": false
+  },
+  "picks": {
+   "always_none": "なし",
+   "persistence": "当日指示予定"
+  }
  }
 }
