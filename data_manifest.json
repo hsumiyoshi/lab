@@ -9,10 +9,10 @@
    "refetch": "python3 exp01_jepx/fetch.py（年度指定）",
    "note": "市場価格。全戦略の採点根拠",
    "state": {
-    "bytes": 3066206,
-    "sha256": "9757935fe3a9ff5cc701e34c13e399903ab1de323046b48e61983e6c1626cb80",
-    "lines": 11761,
-    "checked": "2026-12-01"
+    "bytes": 3080416,
+    "sha256": "c5a04a24e980987d84d7944d7a93e3c72f2cb8fcfe73f46c9115b58477d2f9e1",
+    "lines": 11809,
+    "checked": "2026-12-02"
    }
   },
   {
@@ -26,7 +26,7 @@
     "bytes": 4463497,
     "sha256": "796d10916b1c457cdcb5e9a17161020296864418bc93d94b6aaad2b0f827ba28",
     "lines": 17521,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -40,7 +40,7 @@
     "bytes": 29487,
     "sha256": "75651a8fb32a844fa34a186e4004e87f65168a0c5cf28e0a48a0ce2aa119e8d0",
     "lines": 636,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -54,7 +54,7 @@
     "bytes": 29678,
     "sha256": "3a8e87e1b0758a9390f029f478c72bf6f5c45af441d433d5b4f19fe3da4e3dfa",
     "lines": 640,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -65,10 +65,10 @@
    "refetch": "再計算不可（提出の事実は再現できない）",
    "note": "フォワード台帳。提出と採点の履歴",
    "state": {
-    "bytes": 16023,
-    "sha256": "608f056568081d72f926ab5974a623e9f6fc65189477728bac042736e4b69773",
-    "lines": 111,
-    "checked": "2026-12-01"
+    "bytes": 16225,
+    "sha256": "6de8606a4c3a9ba288c1dd23e166e9c75ca7de0af4ab625dab373b4b619376e9",
+    "lines": 112,
+    "checked": "2026-12-02"
    }
   },
   {
@@ -82,7 +82,7 @@
     "bytes": 106244,
     "sha256": "02b3211916ccc648a5d63f659fbb7a741fcceeda16f110d048afb81acaa5f356",
     "lines": 2554,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -96,7 +96,7 @@
     "bytes": 105680,
     "sha256": "7b07f807da047679d034edef3529edf221b2306947f377427213e7553b1f94f3",
     "lines": 2748,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -110,7 +110,7 @@
     "bytes": 164290,
     "sha256": "ca57610354063a11a6442755226bdc0489a013402879d66f0396e742e9920c36",
     "lines": 3989,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -124,7 +124,7 @@
     "bytes": 159308,
     "sha256": "5a473668da226600379179c9a8ce3578d58d558162c4f9d9073785d8a84a6fed",
     "lines": 4152,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -137,7 +137,7 @@
    "state": {
     "bytes": 5889955,
     "sha256": "03365d548d0808d1ea338bc852eb6fb1c0e4726a241691115ad8ef16269650ce",
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -150,7 +150,7 @@
    "state": {
     "bytes": 743002,
     "sha256": "230d91796986b7e8e0c37f4d341dd314938e7082c48eec4866a3319da56f5e51",
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -163,7 +163,7 @@
    "state": {
     "bytes": 393326,
     "sha256": "ee76542ff8799fb5b925c8738aa57a4397045954269d37943ecf57cfdcc709c3",
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -176,7 +176,7 @@
    "state": {
     "bytes": 9355882,
     "sha256": "af009934c08d1f3ae5caaa010e6c88a707188dd87e5340a8f358dd817edbad5d",
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -189,7 +189,7 @@
    "state": {
     "bytes": 6102,
     "sha256": "9383dc1d9380b1e45d9e408b89ea14f666a806eeb0a28cc4a879306aa0429dc7",
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -203,7 +203,7 @@
     "bytes": 96650,
     "sha256": "a1757049cab0e2d8b79c9e6f9d7e4b789b03829408d2a48849d29f92d5e5239f",
     "lines": 1569,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -217,7 +217,7 @@
     "bytes": 2601,
     "sha256": "88c343273be3f2f72f02fa3b4f0085b36c8083e3d03bfd7e36b1d8ce87bd5e45",
     "lines": 66,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -228,10 +228,10 @@
    "refetch": "再計算不可",
    "note": "気象リーグの提出と採点",
    "state": {
-    "bytes": 19223,
-    "sha256": "19829b397127ff41c760c8ab3f12f4ab23a19cd65ec4fff17db0a509120de436",
-    "lines": 1277,
-    "checked": "2026-12-01"
+    "bytes": 19383,
+    "sha256": "73ca683436d9954d43675e2de152b256ac384967774e307f5bcc39f208cb5a30",
+    "lines": 1288,
+    "checked": "2026-12-02"
    }
   },
   {
@@ -242,10 +242,10 @@
    "refetch": "**不可**（当日分しか表示されない）",
    "note": "出力制御見通しの履歴",
    "state": {
-    "bytes": 2838,
-    "sha256": "33bcf62430b9dae06386d2e7af0570eda34902ea76af0af2956eec1613a0692a",
-    "lines": 96,
-    "checked": "2026-12-01"
+    "bytes": 2875,
+    "sha256": "c5abfbd04b8cced355b9c6d2fe4b2b9654347af5f9c6e9266584d38c7d450f8e",
+    "lines": 97,
+    "checked": "2026-12-02"
    }
   },
   {
@@ -256,10 +256,10 @@
    "refetch": "再計算不可",
    "note": "出力制御リーグの採点",
    "state": {
-    "bytes": 5884,
-    "sha256": "ba7f6215d7cbac0516ccf9e1281363ba768f4b747ec006c8a1d78bbb4afdade5",
-    "lines": 343,
-    "checked": "2026-12-01"
+    "bytes": 6088,
+    "sha256": "d21b0cae38728659f91b0a5b48387fbf6bbbd9d9129b27b53495f848f7d6c94d",
+    "lines": 354,
+    "checked": "2026-12-02"
    }
   },
   {
@@ -270,10 +270,10 @@
    "refetch": "**不可**（巻き取り式で古いものが落ちる）",
    "note": "全球災害イベントの履歴",
    "state": {
-    "bytes": 7040137,
-    "sha256": "d63c5166db591a6ff799432407c080758e888b8ca3c508e164ea0f4e0b19ef7d",
-    "lines": 166038,
-    "checked": "2026-12-01"
+    "bytes": 7086538,
+    "sha256": "01d051615969fb6c49fcfaa228c46514388cb07c974174c6990a28118ca54a6c",
+    "lines": 167132,
+    "checked": "2026-12-02"
    }
   },
   {
@@ -284,10 +284,10 @@
    "refetch": "再計算不可",
    "note": "全球災害リーグの採点",
    "state": {
-    "bytes": 12151,
-    "sha256": "c7234f1c08ad5cf572ff10c99b3ca0b0fd42c00a87b6edf3d6c02570b9dbc016",
-    "lines": 981,
-    "checked": "2026-12-01"
+    "bytes": 12286,
+    "sha256": "e221dbc0397a01abdfc630747b930235aa297cc96b6fd495c92254c857897ce4",
+    "lines": 992,
+    "checked": "2026-12-02"
    }
   },
   {
@@ -301,7 +301,7 @@
     "bytes": 1403,
     "sha256": "30ceabe871c4266344d2596bae49485d40dfeec8a4a887b6c4d83230f067248e",
     "lines": 72,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -315,7 +315,7 @@
     "bytes": 25719,
     "sha256": "3704042b755d691a5c87e59b7b07dd533451abb04dcc5bcfc19ed6553aaf5d27",
     "lines": 870,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   },
   {
@@ -329,7 +329,7 @@
     "bytes": 2708,
     "sha256": "c32f9a228c4d71e93df86ecb89f7e8c459034d3482e542fb91847b559a846086",
     "lines": 184,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    },
    "optional_until": "2026-08-27"
   },
@@ -341,10 +341,10 @@
    "refetch": "**不可**（当日分しか表示されない）",
    "note": "出力制御見通しの全行（本土＋離島×3日）",
    "state": {
-    "bytes": 43414,
-    "sha256": "69cdf03382101734f5b7c244e6b52dd271fad3d0e965c15ba3d5ae34fc2d54fc",
-    "lines": 1731,
-    "checked": "2026-12-01"
+    "bytes": 43775,
+    "sha256": "2a32c42819bfe7e530dc8ea8feda01e27866b81c64bdb2abb53671b7cf82f209",
+    "lines": 1745,
+    "checked": "2026-12-02"
    }
   },
   {
@@ -355,10 +355,10 @@
    "refetch": "**不可**（過去4週分のみ表示）",
    "note": "総合ランキング（順位・書名・著者・出版社・価格）",
    "state": {
-    "bytes": 39754,
-    "sha256": "f13812727a02d2cc5c6824f35e0caceae825edb81dbb3919ed0be5e44e8bfc13",
-    "lines": 1352,
-    "checked": "2026-12-01"
+    "bytes": 42208,
+    "sha256": "79b3faa7dee40c6992891824a7bcaf1bdc8b3071a01e6402a7335cac9a62de4e",
+    "lines": 1442,
+    "checked": "2026-12-02"
    }
   },
   {
@@ -372,7 +372,7 @@
     "bytes": 296494,
     "sha256": "1304c817740d14ba96591303720713d00ff279ca93e09f3d21a70361bafad226",
     "lines": 2095,
-    "checked": "2026-12-01"
+    "checked": "2026-12-02"
    }
   }
  ]
