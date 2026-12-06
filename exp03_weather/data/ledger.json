@@ -1335,5 +1335,16 @@
    "blend": 2.0,
    "persistence": 2.3
   }
+ },
+ "2026-12-06": {
+  "actual": 21.5,
+  "picks": {
+   "openmeteo": 13.3,
+   "persistence": 10.2
+  },
+  "err": {
+   "openmeteo": 8.2,
+   "persistence": 11.3
+  }
  }
 }
