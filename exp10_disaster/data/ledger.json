@@ -1043,5 +1043,16 @@
    "ma7": 9,
    "persistence": 1
   }
+ },
+ "2026-12-06": {
+  "actual": 1,
+  "err": {
+   "ma7": 8,
+   "persistence": 2
+  },
+  "picks": {
+   "ma7": 9,
+   "persistence": 3
+  }
  }
 }
