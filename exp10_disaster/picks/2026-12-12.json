@@ -1,0 +1,10 @@
+{
+ "target": "2026-12-12",
+ "submitted_at": "2026-12-11T20:25:38+09:00",
+ "type": "WF",
+ "picks": {
+  "persistence": 1,
+  "ma7": 13
+ },
+ "history_days": 129
+}
