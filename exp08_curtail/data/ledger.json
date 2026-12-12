@@ -438,5 +438,16 @@
    "always_none": "なし",
    "persistence": "なし"
   }
+ },
+ "2026-12-12": {
+  "actual": "指示実施",
+  "hit": {
+   "always_none": false,
+   "persistence": false
+  },
+  "picks": {
+   "always_none": "なし",
+   "persistence": "当日指示予定"
+  }
  }
 }
