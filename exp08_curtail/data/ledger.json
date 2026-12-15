@@ -471,5 +471,16 @@
    "always_none": "なし",
    "persistence": "なし"
   }
+ },
+ "2026-12-15": {
+  "actual": "なし",
+  "hit": {
+   "always_none": true,
+   "persistence": true
+  },
+  "picks": {
+   "always_none": "なし",
+   "persistence": "なし"
+  }
  }
 }
