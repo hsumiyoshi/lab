@@ -1,0 +1,13 @@
+{
+ "target": "2026-12-16",
+ "submitted_at": "2026-12-15T14:56:04+09:00",
+ "debias_offset": -0.06,
+ "picks": {
+  "jma": 11.0,
+  "debias": 10.9,
+  "openmeteo": 8.6,
+  "blend": 9.8,
+  "persistence": 9.2
+ },
+ "absent": []
+}
