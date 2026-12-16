@@ -1470,5 +1470,22 @@
    "blend": 0.3,
    "persistence": 1.2
   }
+ },
+ "2026-12-15": {
+  "actual": 9.2,
+  "picks": {
+   "jma": 10.0,
+   "debias": 10.2,
+   "openmeteo": 8.1,
+   "blend": 9.1,
+   "persistence": 8.0
+  },
+  "err": {
+   "jma": 0.8,
+   "debias": 1.0,
+   "openmeteo": 1.1,
+   "blend": 0.1,
+   "persistence": 1.2
+  }
  }
 }
