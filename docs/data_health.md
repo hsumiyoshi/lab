@@ -1,6 +1,6 @@
 # データ健全性（保全の番人）
 
-生成: 2026-12-16 15:18 JST / 登録 27件 / 合計 31.5MB
+生成: 2026-12-17 06:30 JST / 登録 27件 / 合計 31.5MB
 
 **方針**: 格付け(A/B/C)は価値の判定であり、保全の可否ではない。**全件を守る**——再取得可能でも、取り直せる保証は外部（API廃止・仕様変更・サイト改変）に依存するため。
 
@@ -12,8 +12,8 @@
 | `exp05_quake/archive/quakes.csv` | A | append | 98KB | 変化なし | P2P地震情報API |
 | `exp03_weather/data/ledger.json` | A | append | 22KB | OK | 自前の採点 |
 | `exp08_curtail/data/outlook_history.json` | A | append | 3KB | OK | 九電でんき予報 |
-| `exp08_curtail/data/ledger.json` | A | append | 8KB | 変化なし | 自前の採点 |
-| `exp10_disaster/data/events.json` | A | append | 7.3MB | OK | GDACS RSS |
+| `exp08_curtail/data/ledger.json` | A | append | 8KB | OK | 自前の採点 |
+| `exp10_disaster/data/events.json` | A | append | 7.4MB | OK | GDACS RSS |
 | `exp10_disaster/data/ledger.json` | A | append | 14KB | OK | 自前の採点 |
 | `exp10_disaster/data/firms_daily.json` | A | append | 1KB | 変化なし | NASA FIRMS（要キー） |
 | `exp11_books/data/rankings.json` | A | append | 28KB | 変化なし | トーハン週間ベストセラー |
@@ -24,12 +24,12 @@
 | `marketplaces/ledger/ledger.tsv` | B | append | 290KB | 変化なし | ココナラ・Shopify App Store・Gumroad・BOOTHの公開ページ |
 | `exp01_jepx/data/spot_2026.csv` | C | append | 3.1MB | OK | JEPX公式CSV |
 | `exp01_jepx/data/spot_2025.csv` | C | append | 4.3MB | 変化なし | JEPX公式CSV |
-| `exp01_jepx/data/weather_actual.csv` | C | append | 30KB | OK | Open-Meteo archive |
+| `exp01_jepx/data/weather_actual.csv` | C | append | 30KB | 変化なし | Open-Meteo archive |
 | `exp01_jepx/data/weather_forecast.csv` | C | append | 30KB | 変化なし | Open-Meteo historical-forecast |
-| `exp02_vegetable/data/veg_31700.csv` | C | append | 105KB | 変化なし | 東京都中央卸売市場（ベジ探） |
-| `exp02_vegetable/data/veg_33400.csv` | C | append | 105KB | 変化なし | 同上 |
-| `exp02_vegetable/data/veg_34100.csv` | C | append | 162KB | 変化なし | 同上 |
-| `exp02_vegetable/data/veg_34400.csv` | C | append | 158KB | 変化なし | 同上 |
+| `exp02_vegetable/data/veg_31700.csv` | C | append | 106KB | OK | 東京都中央卸売市場（ベジ探） |
+| `exp02_vegetable/data/veg_33400.csv` | C | append | 106KB | OK | 同上 |
+| `exp02_vegetable/data/veg_34100.csv` | C | append | 163KB | OK | 同上 |
+| `exp02_vegetable/data/veg_34400.csv` | C | append | 158KB | OK | 同上 |
 | `exp04_realestate/data_archive/trades_tokyo.csv.gz` | C | snapshot | 5.6MB | OK | 不動産情報ライブラリAPI（要キー） |
 | `exp04_realestate/data_archive/trades_kumamoto.csv.gz` | C | snapshot | 726KB | OK | 同上 |
 | `exp04_realestate/data_archive/kumamoto_city_flood.csv.gz` | C | snapshot | 384KB | OK | ハザードAPI |
