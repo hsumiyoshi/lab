@@ -17,9 +17,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # 結果の前の値は公開しない（2026-12-20 Haruki 決定・気象業務法の予報業務の許可に当たる恐れを避ける）。
+      # 公開の picks には指紋だけを書き、値は actions/cache で次の回へ渡す。採点の回に、値と塩を picks に出す
+      - name: Restore sealed picks
+        uses: actions/cache/restore@v4
+        with:
+          path: exp03_weather/.seal
+          key: weather-seal-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: weather-seal-
       - name: Submit + score
         working-directory: exp03_weather
         run: python3 forecast.py
+      - name: Save sealed picks（採点の後の、まだ結果の出ていない日の値）
+        if: always() && hashFiles('exp03_weather/.seal/pending.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: exp03_weather/.seal
+          key: weather-seal-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Build dashboard（台帳を更新したら必ず作り直す）
         run: python3 build_site.py
       - name: Commit

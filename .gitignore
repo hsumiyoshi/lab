@@ -32,3 +32,5 @@ exp01_jepx/data/*
 output/
 .DS_Store
 .apikey
+# 気象リーグの結果の前の値（指紋だけを公開し、値は actions/cache で次の回へ渡す・2026-12-20）
+exp03_weather/.seal/

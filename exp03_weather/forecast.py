@@ -6,14 +6,18 @@
 が分かれば、電力リーグの入力（予報の信頼度）にそのまま効く。
 
 - 予測対象: 翌日の東京（アメダス44132）の**日最高気温**
-- 提出: 毎日18:00 JST（気象庁の17:00発表を見た後）→ picks/YYYY-MM-DD.json に凍結
+- 提出: 毎日18:00 JST（気象庁の17:00発表を見た後）→ picks/YYYY-MM-DD.json に**指紋だけ**を凍結
+  （2026-12-20 Haruki 決定。自前の予想を結果の前に公開すると、気象業務法の予報業務の許可に
+  当たる恐れがあるため。値は採点の時に塩と一緒に出し、誰でも指紋を照らせる。照らし方は README）
 - 採点: 翌々日。絶対誤差（℃）。oracle = 誤差0
 - 機体: jma（気象庁そのまま）/ openmeteo（別モデル）/ blend（平均）/ debias（自分の系統誤差を差し引く）
 - 脳死ベンチ: persistence（今日の実績＝明日の予測）
 - 判定日: n>=30日。撤退基準は本社 experiments.md の規約に明文化
 """
 
+import hashlib
 import json
+import secrets
 import urllib.request
 import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent / "collector"))
@@ -30,6 +34,9 @@ DATA = HERE / "data"
 STATION = "44132"          # アメダス東京
 AREA = "130000"            # 東京都の府県天気予報
 DEBIAS_WINDOW = 30
+# 結果の前の値の置き場。git には入れない（.gitignore）。ワークフローが actions/cache で
+# 次の回へ渡す。公開の picks には指紋だけを書く
+SEAL = HERE / ".seal" / "pending.json"
 
 
 def _get(url: str, tries: int = 3):
@@ -118,6 +125,24 @@ def debias_offset(ledger) -> float:
     return round(sum(devs) / len(devs), 2) if devs else 0.0
 
 
+def canonical(record: dict) -> str:
+    """指紋を取る時の、値の並べ方（照らす人も同じ並べ方で計算する）。"""
+    return json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def fingerprint(record: dict, salt: str) -> str:
+    return "sha256:" + hashlib.sha256((salt + canonical(record)).encode("utf-8")).hexdigest()
+
+
+def load_seal() -> dict:
+    return json.loads(SEAL.read_text()) if SEAL.exists() else {}
+
+
+def save_seal(d: dict) -> None:
+    SEAL.parent.mkdir(parents=True, exist_ok=True)
+    SEAL.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def submit():
     """翌日分の予測を凍結してコミット対象に書く（あと出し禁止）。"""
     now = datetime.now(JST)
@@ -139,18 +164,27 @@ def submit():
     if today_actual is not None:
         picks["persistence"] = today_actual          # 脳死ベンチ
 
+    record = {"target": str(target), "submitted_at": now.isoformat(timespec="seconds"),
+              "debias_offset": off, "picks": picks,
+              "absent": [n for n in ("jma", "openmeteo") if n not in picks]}
+    salt = secrets.token_hex(16)
+    seal = load_seal()
+    seal[str(target)] = {"record": record, "salt": salt}
+    save_seal(seal)
     PICKS.mkdir(exist_ok=True)
     (PICKS / f"{target}.json").write_text(json.dumps(
-        {"target": str(target), "submitted_at": now.isoformat(timespec="seconds"),
-         "debias_offset": off, "picks": picks,
-         "absent": [n for n in ("jma", "openmeteo") if n not in picks]},
+        {"target": str(target), "submitted_at": record["submitted_at"], "sealed": True,
+         "fingerprint": fingerprint(record, salt),
+         "note": "値は結果の後に、塩（salt）と一緒にこのファイルへ出す。照らし方は README"},
         ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"提出 {target}: {picks}（debias補正 {off:+.2f}℃）")
+    # 値はログにも出さない（公開のリポジトリの Actions のログは誰でも読める）
+    print(f"提出 {target}: 機体 {len(picks)} 本の指紋を凍結（値は結果の後に出す）")
 
 
 def score():
     """提出済みで未採点の日を、アメダス実況で採点する。"""
     ledger = load_ledger()
+    seal = load_seal()
     today = datetime.now(JST).date()
     for f in sorted(PICKS.glob("*.json")):
         day = datetime.fromisoformat(f.stem).date()
@@ -161,11 +195,35 @@ def score():
             print(f"{day}: 実況が取れず採点保留")
             continue
         p = json.loads(f.read_text())
+        if p.get("sealed"):
+            p = reveal(f, p, seal)
+            if p is None:
+                ledger[f.stem] = {"actual": actual, "picks": {}, "err": {}, "seal_lost": True}
+                print(f"採点 {day}: 実況 {actual}℃ / 封の中身が見つからず、全機体を棄権として記録")
+                continue
         ledger[f.stem] = {"actual": actual, "picks": p["picks"],
                           "err": {k: round(abs(v - actual), 2) for k, v in p["picks"].items()}}
         print(f"採点 {day}: 実況 {actual}℃ / 誤差 {ledger[f.stem]['err']}")
     save_ledger(ledger)
+    keep_from = today - timedelta(days=14)
+    save_seal({k: v for k, v in seal.items() if datetime.fromisoformat(k).date() >= keep_from})
     report(ledger)
+
+
+def reveal(f: Path, p: dict, seal: dict) -> dict | None:
+    """結果が出た日の封を開ける。指紋が合えば、値と塩を公開の picks に書く。"""
+    item = seal.get(f.stem)
+    if item is None:
+        return None
+    record, salt = item["record"], item["salt"]
+    if fingerprint(record, salt) != p["fingerprint"]:
+        raise SystemExit(f"{f.stem}: 封の中身と公開の指紋が合わない（書き換えの疑い）。採点を止める")
+    opened = dict(record, sealed=False, fingerprint=p["fingerprint"], salt=salt,
+                  revealed_at=datetime.now(JST).isoformat(timespec="seconds"))
+    f.write_text(json.dumps(opened, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 封の中身は、ここでは消さない。開けた picks のコミットや push が落ちても、次の回に開け直せるように、
+    # 14日を過ぎた分だけを score() の終わりに捨てる
+    return record
 
 
 def report(ledger):

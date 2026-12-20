@@ -12,6 +12,8 @@
 - oracle   : 実績そのもの（上限=誤差ゼロ）
 
 採点: 対数誤差 |log(pred+1) - log(actual+1)|。台帳はステートレス（全再計算）。
+公開: 週が終わって実績が揃った週だけを載せる。まだ終わっていない週の予測の値は出さない
+（2026-12-20 Haruki 決定・気象業務法の予報業務の許可に当たる恐れを避ける。図の曲線も実績の最後の日で止める）
 ラウンド: FORWARD_START以降のISO週（月〜日）。データが週末まで揃った週のみ採点。
 """
 
@@ -101,7 +103,9 @@ def plot(daily: pd.Series, ledger: pd.DataFrame) -> None:
     params = fit_omori(daily, daily.index.date.max() + timedelta(days=1))
     if params:
         K, c, p = params
-        t = np.arange(0.5, (daily.index.max() - MAINSHOCK).days + 8, 0.5)
+        # 曲線は、実績の有る最後の日で止める。先の週の件数の見込みを図に出さない
+        # （2026-12-20 Haruki 決定。地震の予想を結果の前に公開すると、気象業務法の予報業務の許可に当たる恐れ）
+        t = np.arange(0.5, (daily.index.max() - MAINSHOCK).days + 1, 0.5)
         ax.plot(MAINSHOCK + pd.to_timedelta(t, unit="D"), K / (t + c) ** p,
                 color=ORANGE, lw=2, label=f"Omori fit (p={p:.2f})")
     for _, r in ledger.iterrows():
