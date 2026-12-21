@@ -1543,5 +1543,39 @@
    "openmeteo": 1.5,
    "persistence": 7.1
   }
+ },
+ "2026-12-20": {
+  "actual": 9.7,
+  "picks": {
+   "jma": 7.0,
+   "debias": 6.7,
+   "openmeteo": 7.1,
+   "blend": 7.0,
+   "persistence": 13.8
+  },
+  "err": {
+   "jma": 2.7,
+   "debias": 3.0,
+   "openmeteo": 2.6,
+   "blend": 2.7,
+   "persistence": 4.1
+  }
+ },
+ "2026-12-21": {
+  "actual": 4.1,
+  "picks": {
+   "jma": 6.0,
+   "debias": 5.7,
+   "openmeteo": 4.5,
+   "blend": 5.2,
+   "persistence": 9.7
+  },
+  "err": {
+   "jma": 1.9,
+   "debias": 1.6,
+   "openmeteo": 0.4,
+   "blend": 1.1,
+   "persistence": 5.6
+  }
  }
 }
