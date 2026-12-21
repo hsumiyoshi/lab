@@ -35,9 +35,20 @@ UA = "Mozilla/5.0 (personal research ledger; https://github.com/hsumiyoshi/lab)"
 TARGET_TYPE = "WF"
 
 
-def fetch_events() -> list:
-    from runtime import fetch as _rt
-    x = _rt(RSS, interval=2.0, retries=4, ua=UA)
+def fetch_events(rounds: int = 4, pause: int = 120) -> list:
+    """RSSを読む。GDACSは数分つながらない事がある（12/18・12/21 に約3分の試し直しで
+    尽きた）ので、120秒あけて最大4周（約20分）試し直す。"""
+    import time
+    from runtime import fetch as _rt, CollectError
+    for r in range(rounds):
+        try:
+            x = _rt(RSS, interval=2.0, retries=4, ua=UA, timeout=60)
+            break
+        except CollectError as e:
+            if r == rounds - 1:
+                raise
+            print(f"  取れなかった（{r + 1}周目）: {e} → {pause}秒待って試し直す")
+            time.sleep(pause)
     out = []
     for item in re.findall(r"<item>(.*?)</item>", x, re.S):
         def tag(t):
@@ -74,8 +85,35 @@ def collect():
             hist[e["id"]]["raw"] = e["raw"]
     f.parent.mkdir(exist_ok=True)
     f.write_text(json.dumps(hist, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    STATE.write_text(json.dumps({"last_ok": datetime.now(UTC).isoformat(timespec="seconds")}) + "\n",
+                     encoding="utf-8")
     print(f"取込: 新規 {new}件 / 履歴 {len(hist)}件")
     return hist
+
+
+STATE = HERE / "data" / "collect_state.json"
+STALE_AFTER = timedelta(days=3)
+
+
+def collect_or_keep():
+    """取れない日は、持っている履歴で提出だけを続ける（提出の日を抜かさない）。
+    採点は、取れた回に回す（取り込めていない日の実績で採点しないため）。
+    最後に取れてから3日を超えたら、落として知らせる（相手が長く止まっているため）。
+    戻り値: (履歴, 取れたか)"""
+    from runtime import CollectError
+    try:
+        return collect(), True
+    except CollectError as e:
+        last = None
+        if STATE.exists():
+            last = datetime.fromisoformat(json.loads(STATE.read_text())["last_ok"])
+        if last is None or datetime.now(UTC) - last > STALE_AFTER:
+            raise
+        f = HERE / "data" / "events.json"
+        hist = json.loads(f.read_text()) if f.exists() else {}
+        print(f"::warning::GDACS が取れなかった（{e}）。最後に取れたのは {last:%Y-%m-%d %H:%M} UTC。"
+              "持っている履歴で提出し、採点は次に取れた回に回す")
+        return hist, False
 
 
 def daily_counts(hist, etype=TARGET_TYPE) -> dict:
@@ -145,6 +183,7 @@ def report(led, counts):
 
 
 if __name__ == "__main__":
-    h = collect()
+    h, ok = collect_or_keep()
     submit(h)
-    score(h)
+    if ok:
+        score(h)

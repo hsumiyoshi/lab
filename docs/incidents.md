@@ -56,5 +56,5 @@ CIが落ちるたびにこの表へ1行追記される（`if: failure()` ステ�
 | 2026-11-18T13:44Z | exp02 veg forward weekly | [run](https://github.com/hsumiyoshi/lab/actions/runs/44316222528) | 解決（ベジ探の検索がブラウザでも404になるサイト側の故障→取れない月は持っている行で続ける 2026-11-19 3a142a4） |
 | 2026-11-19T17:20Z | exp08 curtailment league | [run](https://github.com/hsumiyoshi/lab/actions/runs/44576004086) | 解決（九電のページが応答せず通信の時間切れ。同じ時刻に collector の kyuden_curtail も時間切れ→時間切れでも一時ページと試し直しを使い、朝の提出の回でも前の日の発表を読み直す。採点は前の日の発表の値だけで付ける 2026-11-20 85841ea・a000fc7。11/20 13:36 JST に、日本の中からも開かないと分かった＝九電のサイトの障害。11/20 16:41 JST に九電が戻り、手で動かした2つの回が成功した。ただし、その時点のページは 11/18 17:00 の発表のままで、11/19 17:00 の発表は取れなかった。11/20 は採点しない日になる） |
 | 2026-12-17T15:11Z | exp08 curtailment league | [run](https://github.com/hsumiyoshi/lab/actions/runs/50082848572) | 未対応 |
-| 2026-12-18T01:18Z | exp10 global disaster league | [run](https://github.com/hsumiyoshi/lab/actions/runs/50199577857) | 未対応 |
-| 2026-12-21T01:00Z | exp10 global disaster league | [run](https://github.com/hsumiyoshi/lab/actions/runs/50704159225) | 未対応 |
+| 2026-12-18T01:18Z | exp10 global disaster league | [run](https://github.com/hsumiyoshi/lab/actions/runs/50199577857) | 解決（GDACS の RSS が約3分つながらず、試し直しが尽きた。12/18 も同じ→試し直しを約20分に延ばし、それでも取れない日は持っている履歴で提出だけを続け、採点は次に取れた回に回す。最後に取れてから3日を超えたら落として知らせる 2026-12-21） |
+| 2026-12-21T01:00Z | exp10 global disaster league | [run](https://github.com/hsumiyoshi/lab/actions/runs/50704159225) | 解決（GDACS の RSS が約3分つながらず、試し直しが尽きた。12/18 も同じ→試し直しを約20分に延ばし、それでも取れない日は持っている履歴で提出だけを続け、採点は次に取れた回に回す。最後に取れてから3日を超えたら落として知らせる 2026-12-21） |
