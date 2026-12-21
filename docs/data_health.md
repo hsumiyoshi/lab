@@ -1,6 +1,6 @@
 # データ健全性（保全の番人）
 
-生成: 2026-12-21 02:35 JST / 登録 27件 / 合計 31.9MB
+生成: 2026-12-22 06:25 JST / 登録 27件 / 合計 31.9MB
 
 **方針**: 格付け(A/B/C)は価値の判定であり、保全の可否ではない。**全件を守る**——再取得可能でも、取り直せる保証は外部（API廃止・仕様変更・サイト改変）に依存するため。
 
@@ -9,16 +9,16 @@
 | データ | 格 | 形式 | サイズ | 状態 | 出所 |
 |---|---|---|---|---|---|
 | `exp01_jepx/reports/forward_ledger.csv` | A | append | 19KB | OK | 自前の採点 |
-| `exp05_quake/archive/quakes.csv` | A | append | 98KB | 変化なし | P2P地震情報API |
+| `exp05_quake/archive/quakes.csv` | A | append | 101KB | OK | P2P地震情報API |
 | `exp03_weather/data/ledger.json` | A | append | 23KB | OK | 自前の採点 |
 | `exp08_curtail/data/outlook_history.json` | A | append | 3KB | OK | 九電でんき予報 |
 | `exp08_curtail/data/ledger.json` | A | append | 9KB | OK | 自前の採点 |
-| `exp10_disaster/data/events.json` | A | append | 7.6MB | OK | GDACS RSS |
-| `exp10_disaster/data/ledger.json` | A | append | 14KB | 変化なし | 自前の採点 |
+| `exp10_disaster/data/events.json` | A | append | 7.7MB | OK | GDACS RSS |
+| `exp10_disaster/data/ledger.json` | A | append | 15KB | OK | 自前の採点 |
 | `exp10_disaster/data/firms_daily.json` | A | append | 1KB | 変化なし | NASA FIRMS（要キー） |
 | `exp11_books/data/rankings.json` | A | append | 30KB | 変化なし | トーハン週間ベストセラー |
 | `exp11_books/data/ledger.json` | A | append | 3KB | 変化なし | 自前の採点 |
-| `collector/data/kyuden_curtail.json` | A | append | 49KB | OK | 九電でんき予報（収集基盤） |
+| `collector/data/kyuden_curtail.json` | A | append | 50KB | OK | 九電でんき予報（収集基盤） |
 | `collector/data/tohan_books.json` | A | append | 46KB | 変化なし | トーハン週間ベストセラー（収集基盤） |
 | `exp07_satellite/data/tsumagoi_ndvi.csv` | B | append | 3KB | 変化なし | Sentinel-2 AWS公開COG |
 | `marketplaces/ledger/ledger.tsv` | B | append | 290KB | 変化なし | ココナラ・Shopify App Store・Gumroad・BOOTHの公開ページ |
