@@ -1,7 +1,16 @@
 {
  "target": "2026-12-23",
  "submitted_at": "2026-12-22T03:26:41+09:00",
- "sealed": true,
+ "debias_offset": -0.27,
+ "picks": {
+  "openmeteo": 12.0,
+  "persistence": 2.7
+ },
+ "absent": [
+  "jma"
+ ],
+ "sealed": false,
  "fingerprint": "sha256:aadea013bcb978c38eddd4119efc757ce06c8b87d4fe34db9dc194f020035172",
- "note": "値は結果の後に、塩（salt）と一緒にこのファイルへ出す。照らし方は README"
+ "salt": "3986589327070f90741882a659679b0e",
+ "revealed_at": "2026-12-24T01:10:34+09:00"
 }
