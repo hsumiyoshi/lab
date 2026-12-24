@@ -222,5 +222,19 @@
    "persistence": 7
   },
   "scored_against": "2026-12-15"
+ },
+ "2026-12-15": {
+  "actual": 7,
+  "err": {
+   "all_stay": 3,
+   "mean": 1,
+   "persistence": 1
+  },
+  "picks": {
+   "all_stay": 10,
+   "mean": 6,
+   "persistence": 8
+  },
+  "scored_against": "2026-12-22"
  }
 }
