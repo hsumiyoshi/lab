@@ -89,7 +89,8 @@ SOURCES = {
         "url": "https://www.kyuden.co.jp/td_power_usages/pc.html",
         # サーバー保守中（2026-10-22〜）は表が一時ページへ移る。本来のページが0件のときだけ読む
         "fallback_urls": ["https://www.kyuden.co.jp/td/power-usages/temporary.html"],
-        "fetch": {"interval": 2.0, "retries": 4},
+        # 逃すと二度と取れないので、長めに試し直す（待ちの合計 約2分・12/17 は約3分で尽きた）
+        "fetch": {"interval": 2.0, "retries": 7},
         "raw": {"save": True},          # 当日分しか表示されない＝一回性あり
         "expect": {"rows": [3, 24], "schema": ["area", "date", "curtail"]},
         "parser": parse_kyuden_curtail,
@@ -101,6 +102,7 @@ SOURCES = {
         "name": "tohan_books",
         "url": "https://www.tohan.jp/bestsellers/",
         "fetch": {"interval": 2.0, "retries": 3},
+        "ok_missed_days": 3,            # 週1回しか変わらず、過去4週分が出ている。3日つながらなくても失わない
         "raw": {"save": True},          # 過去4週分しか表示されない
         "expect": {"rows": [10, 10], "schema": ["rank", "title", "publisher"]},
         "parser": parse_tohan_books,

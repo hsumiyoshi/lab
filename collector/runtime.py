@@ -31,6 +31,19 @@ class CollectError(Exception):
     """収集の失敗。呼び出し側は握りつぶさず、障害ログに残して非ゼロ終了する。"""
 
 
+class FetchError(CollectError):
+    """相手につながらなかった失敗。中身の異常（件数・列）とは分ける。"""
+
+
+def days_since_last(spec: dict):
+    """最後に、想定の件数が取れた日から何日たったか。1度も無ければ None。"""
+    lo = spec.get("expect", {}).get("rows", [1])[0]
+    for f in sorted((ROOT / "collector" / "raw" / spec["name"]).glob("????-??-??.json"), reverse=True):
+        if len(json.loads(f.read_text(encoding="utf-8")).get("items") or []) >= lo:
+            return (datetime.now(JST).date() - datetime.strptime(f.stem, "%Y-%m-%d").date()).days
+    return None
+
+
 def _force_ipv4_once():
     """NASA(EOSDIS)等はIPv6を返すがGitHub RunnerはIPv6を出られない（2026-08-23に実測）。"""
     if getattr(_force_ipv4_once, "done", False):
@@ -65,7 +78,7 @@ def fetch_bytes(url: str, *, interval: float = 1.5, retries: int = 4, ipv4: bool
             return raw
         except urllib.error.HTTPError as e:
             if attempt == retries - 1:
-                raise CollectError(f"{url}: HTTP {e.code}") from e
+                raise FetchError(f"{url}: HTTP {e.code}") from e
             if e.code == 429:
                 w = int(e.headers.get("Retry-After") or 0) or 30 * (2 ** attempt)
                 print(f"  429 → {min(w,300)}秒待機")
@@ -74,7 +87,7 @@ def fetch_bytes(url: str, *, interval: float = 1.5, retries: int = 4, ipv4: bool
                 time.sleep(2 ** (attempt + 1))
         except Exception as e:
             if attempt == retries - 1:
-                raise CollectError(f"{url}: {type(e).__name__} {e}") from e
+                raise FetchError(f"{url}: {type(e).__name__} {e}") from e
             time.sleep(2 ** (attempt + 1))
 
 
