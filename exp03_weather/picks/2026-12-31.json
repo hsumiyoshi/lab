@@ -1,0 +1,7 @@
+{
+ "target": "2026-12-31",
+ "submitted_at": "2026-12-30T01:53:07+09:00",
+ "sealed": true,
+ "fingerprint": "sha256:696051f698bd1eeea1846cf1b742311bec905c9ee5e67d4146a9cf8ec3862a99",
+ "note": "値は結果の後に、塩（salt）と一緒にこのファイルへ出す。照らし方は README"
+}
