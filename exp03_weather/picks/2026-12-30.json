@@ -1,7 +1,17 @@
 {
  "target": "2026-12-30",
  "submitted_at": "2026-12-29T04:37:05+09:00",
- "sealed": true,
+ "debias_offset": -0.15,
+ "picks": {
+  "jma": 11.0,
+  "debias": 10.8,
+  "openmeteo": 9.6,
+  "blend": 10.3,
+  "persistence": 3.5
+ },
+ "absent": [],
+ "sealed": false,
  "fingerprint": "sha256:2c61f2495b72cbbad6be2663ceaf31b4c6db5afc6c5e6f02e49c0762942a60af",
- "note": "値は結果の後に、塩（salt）と一緒にこのファイルへ出す。照らし方は README"
+ "salt": "16b15c3c768accc1d19f2144f6267b39",
+ "revealed_at": "2026-12-31T01:44:20+09:00"
 }
