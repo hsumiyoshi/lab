@@ -7,8 +7,9 @@
 ラベルが毎日必ず publish され、曖昧さがなく、oracle が自明という利点がある。
 
 - 予測対象: 翌日の九州本土の出力制御（あり/なし）
-- 提出: 毎日07:00 JST（＝九電の17:00発表より10時間早い）→ picks/ に凍結
-- 採点: 同日17:05に、九電の発表と突き合わせ
+- 提出: 九電の17:00発表より前（00:00〜17:00 JST）に1回 → picks/ に凍結。もう出した日は上書きしない
+- 採点: 17:00 の発表を取り込んでから、突き合わせ
+  （予約の実行は GitHub の側で3〜16時間遅れ、朝の回と夕方の回が入れ替わる。cron の名前でなく、動いた時刻で役を決める・2027-01-01）
 - 脳死ベンチ: `always_none`（常に「なし」）と `persistence`（今日と同じ）
 - 機体: `solar`（日射予報が高く需要が低い休日ほど制御と予測）ほか、材料が貯まってから追加
 - 判定日: n>=60日。**夏は制御がほぼ出ないので、本番は春（4-5月）と秋（10-11月）**
@@ -193,18 +194,50 @@ def submit():
     print(f"提出 {target}: {picks}")
 
 
-def collect_and_score():
-    """17:05に九電の発表を取り込み、提出済みの予測を採点する。"""
-    d = HERE / "data"
+def collect():
+    """九電の発表を取り込む。"""
     res = fetch_outlook()
     n = merge_outlook(res)
     print(f"取込（{res['published']} 発表・{n}日分を更新）: {res['outlook']}")
+
+
+def auto():
+    """予約の回の入口。動いた時刻で、する事を決める。九電のページを読むのは、まだ要る物が有る時だけ（1日2回ほど）。"""
+    now = datetime.now(JST)
+    today = now.date()
+    src_f = HERE / "data" / "outlook_source.json"
+    src = json.loads(src_f.read_text()) if src_f.exists() else {}
+    if now.hour < 17:
+        if not (HERE / "picks" / f"{today + timedelta(days=1)}.json").exists():
+            submit()               # 前の日の発表の読み直しも、この中でする
+        elif src.get(str(today)) != str(today - timedelta(days=1)):
+            refetch_outlook()
+        else:
+            print("提出も前の日の発表も、もう有る → 採点だけ")
+    elif src.get(str(today + timedelta(days=1))) != str(today):
+        try:
+            collect()
+        except OSError as e:
+            # 九電が応答しない。発表は次の日の17:00まで出ているので、次の回が拾う。続けて取れない時だけ落として知らせる
+            last = max(src.values(), default="")
+            if last < str(today - timedelta(days=2)):
+                raise
+            print(f"九電が応答しない（{type(e).__name__}）→ 次の回で読み直す。手元の最後の発表は {last}")
+    else:
+        print("今日の発表は、もう取り込んだ → 採点だけ")
+    score()
+
+
+def score():
+    """提出済みの予測を、取り込んだ発表で採点する。"""
+    d = HERE / "data"
     hist_f, src_f = d / "outlook_history.json", d / "outlook_source.json"
     hist = json.loads(hist_f.read_text()) if hist_f.exists() else {}
     src = json.loads(src_f.read_text()) if src_f.exists() else {}
 
     led_f = d / "ledger.json"
     led = json.loads(led_f.read_text()) if led_f.exists() else {}
+    n0 = len(led)
     for f in sorted((HERE / "picks").glob("*.json")):
         day = f.stem
         if day not in hist or day in led:
@@ -220,7 +253,8 @@ def collect_and_score():
                     "hit": {k: (v == hist[day]) for k, v in p.items()}}
         print(f"採点 {day}: 実際 {hist[day]} / {led[day]['hit']}")
     led_f.write_text(json.dumps(led, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
-    report(led, hist)
+    if len(led) != n0:      # 新しい採点が無い回は、成績表の時刻だけを書き換えない
+        report(led, hist)
 
 
 def report(led, hist):
@@ -250,6 +284,9 @@ def report(led, hist):
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == "collect":
-        collect_and_score()
-    else:
+        collect()
+        score()
+    elif len(sys.argv) > 1 and sys.argv[1] == "submit":
         submit()
+    else:
+        auto()

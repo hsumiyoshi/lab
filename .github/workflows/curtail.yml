@@ -2,27 +2,37 @@ name: exp08 curtailment league
 
 on:
   schedule:
-    - cron: "0 22 * * *"   # 07:00 JST 提出（九電の17:00発表より10時間早い＝あと出し不可）
-    - cron: "10 8 * * *"   # 17:10 JST 取込と採点
+    # 提出は九電の17:00発表より前、取込と採点は後。どちらをするかは curtail.py が動いた時刻で決める（予約は3〜16時間遅れる）
+    - cron: "0 22 * * *"   # 07:00 JST
+    - cron: "10 8 * * *"   # 17:10 JST
+    - cron: "0 18 * * *"   # 03:00 JST（予備）
+    - cron: "0 2 * * *"    # 11:00 JST（予備）
   workflow_dispatch: {}
 
 permissions:
   contents: write
+
+concurrency:          # 遅れた回どうしが重なって、同じ日を2回出さないように
+  group: curtail
+  cancel-in-progress: false
 
 jobs:
   curtail:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main        # 遅れて動いた回が、予約の時点の古い中身で動かないように
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Submit (07:00 JST) or collect+score (17:10 JST)
+      - name: Submit or collect + score（時刻で決まる）
         working-directory: exp08_curtail
-        run: |
-          if [ "${{ github.event.schedule }}" = "0 22 * * *" ]; then python3 curtail.py; else python3 curtail.py collect; fi
+        run: python3 curtail.py
       - name: Build dashboard（台帳を更新したら必ず作り直す）
-        run: python3 build_site.py
+        run: |
+          if [ -z "$(git status --porcelain exp08_curtail)" ]; then echo "変わりなし → 作り直さない"; exit 0; fi
+          python3 build_site.py
       - name: Commit
         run: |
           git config user.name "curtail-bot"

@@ -68,7 +68,11 @@ def api(path: str):
 def cron_slots(wf_path: Path, start: datetime, end: datetime) -> list[datetime]:
     """cron定義を予定時刻の列に開く。このリポジトリのcronは分・時が固定値で、日・月は `*`。"""
     slots = []
-    for cron in re.findall(r'cron:\s*"([^"]+)"', wf_path.read_text()):
+    for line in wf_path.read_text().splitlines():
+        hit = re.search(r'cron:\s*"([^"]+)"', line)
+        if not hit or "予備" in line:      # 予備の回は予定に数えない（どれか1つが動けば、その日は埋まる）
+            continue
+        cron = hit.group(1)
         parts = cron.split()
         if len(parts) != 5:
             continue
@@ -134,8 +138,13 @@ def main():
             tail = hist[-GATE_STREAK:]
             if tail:
                 start = min(start, tail[0])
-            runs = api(f"/repos/{REPO}/actions/workflows/{wf}/runs"
-                       f"?event=schedule&created=>{start:%Y-%m-%d}&per_page=100")["workflow_runs"]
+            runs = []
+            for page in range(1, 11):      # 予備の回を足したので、30日で100件を超える
+                got = api(f"/repos/{REPO}/actions/workflows/{wf}/runs"
+                          f"?event=schedule&created=>{start:%Y-%m-%d}&per_page=100&page={page}")["workflow_runs"]
+                runs += got
+                if len(got) < 100:
+                    break
         except Exception as e:
             print(f"{jp}: 実行履歴の取得に失敗 {type(e).__name__}")
             continue

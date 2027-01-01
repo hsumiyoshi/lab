@@ -6,7 +6,9 @@
 が分かれば、電力リーグの入力（予報の信頼度）にそのまま効く。
 
 - 予測対象: 翌日の東京（アメダス44132）の**日最高気温**
-- 提出: 毎日18:00 JST（気象庁の17:00発表を見た後）→ picks/YYYY-MM-DD.json に**指紋だけ**を凍結
+- 提出: 毎日17:10〜24:00 JST の間に1回（気象庁の17:00発表を見た後）→ picks/YYYY-MM-DD.json に**指紋だけ**を凍結
+  （予約の実行は GitHub の側で6〜16時間遅れる事が有る。予約を1日5回に散らし、この時間に入った最初の回だけが出す。
+  時間の外の回は採点だけをする。もう出した日は上書きしない・2027-01-01）
   （2026-12-20 Haruki 決定。自前の予想を結果の前に公開すると、気象業務法の予報業務の許可に
   当たる恐れがあるため。値は採点の時に塩と一緒に出し、誰でも指紋を照らせる。照らし方は README）
 - 採点: 翌々日。絶対誤差（℃）。oracle = 誤差0
@@ -37,6 +39,9 @@ DEBIAS_WINDOW = 30
 # 結果の前の値の置き場。git には入れない（.gitignore）。ワークフローが actions/cache で
 # 次の回へ渡す。公開の picks には指紋だけを書く
 SEAL = HERE / ".seal" / "pending.json"
+# この時刻（JST）から日付が替わるまでの間だけ、翌日分を出す。夜中に動いた回が出すと、気象庁の予報に翌日の気温が
+# まだ無くて jma が棄権になり、persistence も夜中までの気温で計算していた（2026-12-31 までに58日）
+OPEN_FROM = (17, 10)
 
 
 def _get(url: str, tries: int = 3):
@@ -143,10 +148,16 @@ def save_seal(d: dict) -> None:
     SEAL.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def submit():
-    """翌日分の予測を凍結してコミット対象に書く（あと出し禁止）。"""
+def submit() -> bool:
+    """翌日分の予測を凍結してコミット対象に書く（あと出し禁止）。出したら True。"""
     now = datetime.now(JST)
     target = (now + timedelta(days=1)).date()
+    if (now.hour, now.minute) < OPEN_FROM:
+        print(f"{now:%H:%M} JST: 出す時間（{OPEN_FROM[0]}:{OPEN_FROM[1]:02d}〜24:00）の外 → 採点だけ")
+        return False
+    if (PICKS / f"{target}.json").exists():
+        print(f"提出 {target}: もう出した → 上書きしない")
+        return False
     ledger = load_ledger()
     jma = jma_tomorrow_max(target)
     om = openmeteo_tomorrow_max(target)
@@ -179,6 +190,7 @@ def submit():
         ensure_ascii=False, indent=1), encoding="utf-8")
     # 値はログにも出さない（公開のリポジトリの Actions のログは誰でも読める）
     print(f"提出 {target}: 機体 {len(picks)} 本の指紋を凍結（値は結果の後に出す）")
+    return True
 
 
 def score():
@@ -186,6 +198,7 @@ def score():
     ledger = load_ledger()
     seal = load_seal()
     today = datetime.now(JST).date()
+    before = json.dumps(ledger, sort_keys=True)
     for f in sorted(PICKS.glob("*.json")):
         day = datetime.fromisoformat(f.stem).date()
         if day >= today or f.stem in ledger and ledger[f.stem].get("actual") is not None:
@@ -207,7 +220,8 @@ def score():
     save_ledger(ledger)
     keep_from = today - timedelta(days=14)
     save_seal({k: v for k, v in seal.items() if datetime.fromisoformat(k).date() >= keep_from})
-    report(ledger)
+    if json.dumps(ledger, sort_keys=True) != before:      # 新しい採点が無い回は、成績表の時刻だけを書き換えない
+        report(ledger)
 
 
 def reveal(f: Path, p: dict, seal: dict) -> dict | None:
@@ -245,7 +259,9 @@ def report(ledger):
             lines.append(f"| {mark}{n}{mark} | {mae:.2f} | {mx:.1f} | {cnt} |")
         lines += ["", "注: `jma`＝気象庁の17:00発表そのまま（強敵ベンチ）。"
                   "`persistence`＝今日の実績を明日の予測にする脳死ベンチ。"
-                  "判定日 n≥30日。"]
+                  "判定日 n≥30日。",
+                  "注: 2026-12-31 の分までは、予約の実行の遅れで夜中や朝に出した日が混ざる"
+                  "（その日は `jma` が棄権、`persistence` は出した時刻までの気温）。2027-01 からは17:10〜24:00に出した分だけ。"]
     (HERE / "reports" / "weather_forward.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[:12]))
 

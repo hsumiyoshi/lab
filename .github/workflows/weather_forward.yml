@@ -2,18 +2,29 @@ name: exp03 weather league
 
 on:
   schedule:
-    # 18:00 JST = 09:00 UTC。気象庁の17:00発表を見た後に翌日分を提出し、同時に過去分を採点
-    - cron: "0 9 * * *"
+    # 気象庁の17:00発表を見た後（17:10〜24:00 JST）に翌日分を提出し、同時に過去分を採点する。
+    # 予約の実行は6〜16時間遅れる事が有るので、早い時刻にも予備を置く。どの回が出すかは forecast.py が時刻で決める
+    - cron: "20 9 * * *"    # 18:20 JST
+    - cron: "20 5 * * *"    # 14:20 JST（予備）
+    - cron: "20 1 * * *"    # 10:20 JST（予備）
+    - cron: "20 21 * * *"   # 06:20 JST（予備）
+    - cron: "20 17 * * *"   # 02:20 JST（予備）
   workflow_dispatch: {}
 
 permissions:
   contents: write
+
+concurrency:          # 遅れた回どうしが重なって、同じ日を2回出さないように
+  group: weather
+  cancel-in-progress: false
 
 jobs:
   weather:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main        # 遅れて動いた回が、予約の時点の古い中身で動かないように
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -35,7 +46,9 @@ jobs:
           path: exp03_weather/.seal
           key: weather-seal-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Build dashboard（台帳を更新したら必ず作り直す）
-        run: python3 build_site.py
+        run: |
+          if [ -z "$(git status --porcelain exp03_weather)" ]; then echo "変わりなし → 作り直さない"; exit 0; fi
+          python3 build_site.py
       - name: Commit
         run: |
           git config user.name "weather-bot"

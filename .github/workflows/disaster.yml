@@ -3,16 +3,23 @@ name: exp10 global disaster league
 on:
   schedule:
     - cron: "0 22 * * *"   # 07:00 JST: RSS取込 → 翌日分の提出 → 確定日の採点
+    - cron: "0 10 * * *"   # 19:00 JST（予備。遅れで日をまたぐと提出が1日抜けるため）
   workflow_dispatch: {}
 
 permissions:
   contents: write
+
+concurrency:          # 遅れた回どうしが重なって、同じ日を2回出さないように
+  group: disaster
+  cancel-in-progress: false
 
 jobs:
   disaster:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main        # 遅れて動いた回が、予約の時点の古い中身で動かないように
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

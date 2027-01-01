@@ -127,6 +127,9 @@ def daily_counts(hist, etype=TARGET_TYPE) -> dict:
 def submit(hist):
     now = datetime.now(JST)
     target = (datetime.now(UTC) + timedelta(days=1)).date()
+    if (HERE / "picks" / f"{target}.json").exists():     # 予約を1日2回にした（遅れで日をまたぐと、提出が1日抜けるため・2027-01-01）
+        print(f"提出 {target}: もう出した → 上書きしない")
+        return
     counts = daily_counts(hist)
     days = sorted(counts)
     # 直近の確定日（今日UTCは未確定なので除く）
