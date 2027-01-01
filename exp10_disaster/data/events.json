@@ -196848,5 +196848,47 @@
    "title": "Green forest fire notification in Brazil"
   },
   "type": "WF"
+ },
+ "WF1034827": {
+  "alert": "Green",
+  "country": "Australia",
+  "from": "2026-12-29",
+  "id": "WF1034827",
+  "raw": {
+   "dc:subject": "WF1",
+   "description": "On 29/12/2026, a forest fire started in Australia,  until 01/01/2027.",
+   "gdacs:accesslevel": "Public",
+   "gdacs:acknowledgements": "Copyright notice: European Union (CC BY 4.0), reuse is allowed, provided appropriate credit to GDACS is given.",
+   "gdacs:alertlevel": "Green",
+   "gdacs:alertscore": "1",
+   "gdacs:bbox": "130.324056621174 138.324056621174 -21.4009381886261 -13.4009381886261",
+   "gdacs:cap": "https://www.gdacs.org/contentdata/resources/WF/1034827/cap_1034827.xml",
+   "gdacs:country": "Australia",
+   "gdacs:dateadded": "Fri, 01 Jan 2027 08:03:44 GMT",
+   "gdacs:datemodified": "Fri, 01 Jan 2027 08:03:42 GMT",
+   "gdacs:description": "Joint Research Center of the European Commission",
+   "gdacs:durationinweek": "0",
+   "gdacs:episodealertlevel": "Green",
+   "gdacs:episodealertscore": "1",
+   "gdacs:episodeid": "1",
+   "gdacs:eventid": "1034827",
+   "gdacs:eventtype": "WF",
+   "gdacs:fromdate": "Tue, 29 Dec 2026 00:00:00 GMT",
+   "gdacs:icon": "http://www.gdacs.org/Images/gdacs_icons/alerts/Green/WF.png",
+   "gdacs:iscurrent": "true",
+   "gdacs:iso3": "AUS",
+   "gdacs:temporary": "false",
+   "gdacs:title": "Event in rss format",
+   "gdacs:todate": "Fri, 01 Jan 2027 00:00:00 GMT",
+   "gdacs:version": "0",
+   "gdacs:year": "2027",
+   "geo:lat": "-17.400938188626121",
+   "geo:long": "134.32405662117367",
+   "georss:point": "-17.400938188626121 134.32405662117367",
+   "link": "http://www.gdacs.org/report.aspx?eventtype=WF&amp;eventid=1034827",
+   "pubDate": "Fri, 01 Jan 2027 08:03:44 GMT",
+   "title": "Green forest fire notification in Australia"
+  },
+  "type": "WF"
  }
 }
