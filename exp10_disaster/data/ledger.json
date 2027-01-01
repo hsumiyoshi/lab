@@ -1,1322 +1,1430 @@
 {
  "2026-08-24": {
-  "actual": 3,
+  "actual": 56,
   "err": {
-   "ma7": 27,
-   "persistence": 8
+   "ma7": 17,
+   "persistence": 1
+  },
+  "picks": {
+   "ma7": 39,
+   "persistence": 57
+  },
+  "recounted": true
+ },
+ "2026-08-25": {
+  "actual": 57,
+  "err": {
+   "ma7": 2,
+   "persistence": 71
+  },
+  "picks": {
+   "ma7": 55,
+   "persistence": 128
+  },
+  "recounted": true
+ },
+ "2026-08-26": {
+  "actual": 41,
+  "err": {
+   "ma7": 19,
+   "persistence": 15
+  },
+  "picks": {
+   "ma7": 60,
+   "persistence": 56
+  },
+  "recounted": true
+ },
+ "2026-08-28": {
+  "actual": 71,
+  "err": {
+   "ma7": 7,
+   "persistence": 30
+  },
+  "picks": {
+   "ma7": 64,
+   "persistence": 41
+  },
+  "recounted": true
+ },
+ "2026-08-29": {
+  "actual": 44,
+  "err": {
+   "ma7": 15,
+   "persistence": 4
+  },
+  "picks": {
+   "ma7": 59,
+   "persistence": 40
+  },
+  "recounted": true
+ },
+ "2026-08-30": {
+  "actual": 25,
+  "err": {
+   "ma7": 39,
+   "persistence": 46
+  },
+  "picks": {
+   "ma7": 64,
+   "persistence": 71
+  },
+  "recounted": true
+ },
+ "2026-09-01": {
+  "actual": 46,
+  "err": {
+   "ma7": 2,
+   "persistence": 21
+  },
+  "picks": {
+   "ma7": 48,
+   "persistence": 25
+  },
+  "recounted": true
+ },
+ "2026-09-02": {
+  "actual": 62,
+  "err": {
+   "ma7": 15,
+   "persistence": 9
+  },
+  "picks": {
+   "ma7": 47,
+   "persistence": 53
+  },
+  "recounted": true
+ },
+ "2026-09-03": {
+  "actual": 35,
+  "err": {
+   "ma7": 11,
+   "persistence": 11
+  },
+  "picks": {
+   "ma7": 46,
+   "persistence": 46
+  },
+  "recounted": true
+ },
+ "2026-09-04": {
+  "actual": 105,
+  "err": {
+   "ma7": 56,
+   "persistence": 43
+  },
+  "picks": {
+   "ma7": 49,
+   "persistence": 62
+  },
+  "recounted": true
+ },
+ "2026-09-05": {
+  "actual": 56,
+  "err": {
+   "ma7": 8,
+   "persistence": 21
+  },
+  "picks": {
+   "ma7": 48,
+   "persistence": 35
+  },
+  "recounted": true
+ },
+ "2026-09-06": {
+  "actual": 13,
+  "err": {
+   "ma7": 40,
+   "persistence": 92
+  },
+  "picks": {
+   "ma7": 53,
+   "persistence": 105
+  },
+  "recounted": true
+ },
+ "2026-09-08": {
+  "actual": 30,
+  "err": {
+   "ma7": 23,
+   "persistence": 17
+  },
+  "picks": {
+   "ma7": 53,
+   "persistence": 13
+  },
+  "recounted": true
+ },
+ "2026-09-09": {
+  "actual": 14,
+  "err": {
+   "ma7": 43,
+   "persistence": 67
+  },
+  "picks": {
+   "ma7": 57,
+   "persistence": 81
+  },
+  "recounted": true
+ },
+ "2026-09-10": {
+  "actual": 27,
+  "err": {
+   "ma7": 28,
+   "persistence": 3
+  },
+  "picks": {
+   "ma7": 55,
+   "persistence": 30
+  },
+  "recounted": true
+ },
+ "2026-09-11": {
+  "actual": 19,
+  "err": {
+   "ma7": 29,
+   "persistence": 5
+  },
+  "picks": {
+   "ma7": 48,
+   "persistence": 14
+  },
+  "recounted": true
+ },
+ "2026-09-12": {
+  "actual": 23,
+  "err": {
+   "ma7": 24,
+   "persistence": 4
+  },
+  "picks": {
+   "ma7": 47,
+   "persistence": 27
+  },
+  "recounted": true
+ },
+ "2026-09-13": {
+  "actual": 23,
+  "err": {
+   "ma7": 11,
+   "persistence": 4
+  },
+  "picks": {
+   "ma7": 34,
+   "persistence": 19
+  },
+  "recounted": true
+ },
+ "2026-09-14": {
+  "actual": 29,
+  "err": {
+   "ma7": 1,
+   "persistence": 6
   },
   "picks": {
    "ma7": 30,
-   "persistence": 11
-  }
+   "persistence": 23
+  },
+  "recounted": true
  },
- "2026-08-25": {
-  "actual": 2,
+ "2026-09-16": {
+  "actual": 77,
   "err": {
-   "ma7": 18,
-   "persistence": 1
+   "ma7": 53,
+   "persistence": 48
   },
   "picks": {
-   "ma7": 20,
-   "persistence": 3
-  }
+   "ma7": 24,
+   "persistence": 29
+  },
+  "recounted": true
  },
- "2026-08-26": {
-  "actual": 2,
+ "2026-09-17": {
+  "actual": 62,
   "err": {
-   "ma7": 15,
-   "persistence": 1
+   "ma7": 36,
+   "persistence": 16
   },
   "picks": {
-   "ma7": 17,
-   "persistence": 3
-  }
+   "ma7": 26,
+   "persistence": 46
+  },
+  "recounted": true
  },
- "2026-08-28": {
-  "actual": 0,
+ "2026-09-18": {
+  "actual": 46,
   "err": {
-   "ma7": 13,
-   "persistence": 2
+   "ma7": 11,
+   "persistence": 31
   },
   "picks": {
-   "ma7": 13,
-   "persistence": 2
-  }
+   "ma7": 35,
+   "persistence": 77
+  },
+  "recounted": true
  },
- "2026-08-29": {
-  "actual": 1,
+ "2026-09-19": {
+  "actual": 39,
   "err": {
-   "ma7": 13,
-   "persistence": 0
+   "ma7": 1,
+   "persistence": 23
   },
   "picks": {
-   "ma7": 14,
-   "persistence": 1
-  }
- },
- "2026-08-30": {
-  "actual": 0,
-  "err": {
-   "ma7": 17,
-   "persistence": 2
+   "ma7": 40,
+   "persistence": 62
   },
-  "picks": {
-   "ma7": 17,
-   "persistence": 2
-  }
+  "recounted": true
  },
- "2026-09-01": {
-  "actual": 2,
-  "err": {
-   "ma7": 14,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 16,
-   "persistence": 1
-  }
- },
- "2026-09-02": {
-  "actual": 1,
-  "err": {
-   "ma7": 18,
-   "persistence": 4
-  },
-  "picks": {
-   "ma7": 19,
-   "persistence": 5
-  }
- },
- "2026-09-03": {
-  "actual": 1,
+ "2026-09-20": {
+  "actual": 25,
   "err": {
    "ma7": 19,
-   "persistence": 1
+   "persistence": 21
   },
   "picks": {
-   "ma7": 20,
-   "persistence": 2
-  }
+   "ma7": 44,
+   "persistence": 46
+  },
+  "recounted": true
  },
- "2026-09-04": {
-  "actual": 9,
+ "2026-09-21": {
+  "actual": 32,
   "err": {
-   "ma7": 6,
+   "ma7": 14,
+   "persistence": 7
+  },
+  "picks": {
+   "ma7": 46,
+   "persistence": 39
+  },
+  "recounted": true
+ },
+ "2026-09-23": {
+  "actual": 23,
+  "err": {
+   "ma7": 24,
+   "persistence": 9
+  },
+  "picks": {
+   "ma7": 47,
+   "persistence": 32
+  },
+  "recounted": true
+ },
+ "2026-09-25": {
+  "actual": 15,
+  "err": {
+   "ma7": 22,
    "persistence": 8
   },
   "picks": {
-   "ma7": 15,
-   "persistence": 1
-  }
+   "ma7": 37,
+   "persistence": 23
+  },
+  "recounted": true
  },
- "2026-09-05": {
-  "actual": 8,
+ "2026-09-26": {
+  "actual": 16,
   "err": {
-   "ma7": 14,
-   "persistence": 7
+   "ma7": 16,
+   "persistence": 8
   },
   "picks": {
-   "ma7": 22,
-   "persistence": 1
-  }
+   "ma7": 32,
+   "persistence": 24
+  },
+  "recounted": true
  },
- "2026-09-06": {
-  "actual": 4,
+ "2026-09-27": {
+  "actual": 25,
   "err": {
-   "ma7": 18,
+   "ma7": 2,
+   "persistence": 10
+  },
+  "picks": {
+   "ma7": 27,
+   "persistence": 15
+  },
+  "recounted": true
+ },
+ "2026-09-28": {
+  "actual": 27,
+  "err": {
+   "ma7": 3,
+   "persistence": 11
+  },
+  "picks": {
+   "ma7": 24,
+   "persistence": 16
+  },
+  "recounted": true
+ },
+ "2026-09-29": {
+  "actual": 20,
+  "err": {
+   "ma7": 4,
    "persistence": 5
   },
   "picks": {
-   "ma7": 22,
-   "persistence": 9
-  }
+   "ma7": 24,
+   "persistence": 25
+  },
+  "recounted": true
  },
- "2026-09-08": {
-  "actual": 1,
+ "2026-09-30": {
+  "actual": 20,
   "err": {
-   "ma7": 20,
-   "persistence": 3
+   "ma7": 3,
+   "persistence": 7
+  },
+  "picks": {
+   "ma7": 23,
+   "persistence": 27
+  },
+  "recounted": true
+ },
+ "2026-10-01": {
+  "actual": 16,
+  "err": {
+   "ma7": 5,
+   "persistence": 4
   },
   "picks": {
    "ma7": 21,
-   "persistence": 4
-  }
- },
- "2026-09-09": {
-  "actual": 3,
-  "err": {
-   "ma7": 15,
-   "persistence": 0
+   "persistence": 20
   },
-  "picks": {
-   "ma7": 18,
-   "persistence": 3
-  }
+  "recounted": true
  },
- "2026-09-10": {
-  "actual": 3,
-  "err": {
-   "ma7": 10,
-   "persistence": 2
-  },
-  "picks": {
-   "ma7": 13,
-   "persistence": 1
-  }
- },
- "2026-09-11": {
-  "actual": 0,
-  "err": {
-   "ma7": 13,
-   "persistence": 3
-  },
-  "picks": {
-   "ma7": 13,
-   "persistence": 3
-  }
- },
- "2026-09-12": {
-  "actual": 2,
-  "err": {
-   "ma7": 10,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 12,
-   "persistence": 3
-  }
- },
- "2026-09-13": {
-  "actual": 4,
-  "err": {
-   "ma7": 10,
-   "persistence": 3
-  },
-  "picks": {
-   "ma7": 14,
-   "persistence": 7
-  }
- },
- "2026-09-14": {
-  "actual": 0,
-  "err": {
-   "ma7": 10,
-   "persistence": 2
-  },
-  "picks": {
-   "ma7": 10,
-   "persistence": 2
-  }
- },
- "2026-09-16": {
-  "actual": 5,
+ "2026-10-02": {
+  "actual": 12,
   "err": {
    "ma7": 9,
+   "persistence": 8
+  },
+  "picks": {
+   "ma7": 21,
+   "persistence": 20
+  },
+  "recounted": true
+ },
+ "2026-10-03": {
+  "actual": 12,
+  "err": {
+   "ma7": 8,
+   "persistence": 4
+  },
+  "picks": {
+   "ma7": 20,
+   "persistence": 16
+  },
+  "recounted": true
+ },
+ "2026-10-04": {
+  "actual": 9,
+  "err": {
+   "ma7": 10,
    "persistence": 3
   },
   "picks": {
-   "ma7": 14,
-   "persistence": 2
-  }
+   "ma7": 19,
+   "persistence": 12
+  },
+  "recounted": true
  },
- "2026-09-17": {
-  "actual": 3,
+ "2026-10-05": {
+  "actual": 13,
   "err": {
-   "ma7": 18,
+   "ma7": 6,
+   "persistence": 1
+  },
+  "picks": {
+   "ma7": 19,
+   "persistence": 12
+  },
+  "recounted": true
+ },
+ "2026-10-06": {
+  "actual": 26,
+  "err": {
+   "ma7": 9,
+   "persistence": 17
+  },
+  "picks": {
+   "ma7": 17,
+   "persistence": 9
+  },
+  "recounted": true
+ },
+ "2026-10-07": {
+  "actual": 27,
+  "err": {
+   "ma7": 12,
+   "persistence": 14
+  },
+  "picks": {
+   "ma7": 15,
+   "persistence": 13
+  },
+  "recounted": true
+ },
+ "2026-10-08": {
+  "actual": 30,
+  "err": {
+   "ma7": 15,
+   "persistence": 4
+  },
+  "picks": {
+   "ma7": 15,
+   "persistence": 26
+  },
+  "recounted": true
+ },
+ "2026-10-09": {
+  "actual": 35,
+  "err": {
+   "ma7": 19,
+   "persistence": 8
+  },
+  "picks": {
+   "ma7": 16,
+   "persistence": 27
+  },
+  "recounted": true
+ },
+ "2026-10-10": {
+  "actual": 28,
+  "err": {
+   "ma7": 10,
    "persistence": 2
   },
   "picks": {
-   "ma7": 21,
-   "persistence": 1
-  }
+   "ma7": 18,
+   "persistence": 30
+  },
+  "recounted": true
  },
- "2026-09-18": {
-  "actual": 3,
+ "2026-10-11": {
+  "actual": 28,
   "err": {
-   "ma7": 21,
+   "ma7": 6,
+   "persistence": 7
+  },
+  "picks": {
+   "ma7": 22,
+   "persistence": 35
+  },
+  "recounted": true
+ },
+ "2026-10-12": {
+  "actual": 29,
+  "err": {
+   "ma7": 5,
+   "persistence": 1
+  },
+  "picks": {
+   "ma7": 24,
+   "persistence": 28
+  },
+  "recounted": true
+ },
+ "2026-10-13": {
+  "actual": 17,
+  "err": {
+   "ma7": 10,
+   "persistence": 11
+  },
+  "picks": {
+   "ma7": 27,
+   "persistence": 28
+  },
+  "recounted": true
+ },
+ "2026-10-14": {
+  "actual": 22,
+  "err": {
+   "ma7": 7,
+   "persistence": 7
+  },
+  "picks": {
+   "ma7": 29,
+   "persistence": 29
+  },
+  "recounted": true
+ },
+ "2026-10-15": {
+  "actual": 23,
+  "err": {
+   "ma7": 5,
+   "persistence": 6
+  },
+  "picks": {
+   "ma7": 28,
+   "persistence": 17
+  },
+  "recounted": true
+ },
+ "2026-10-16": {
+  "actual": 19,
+  "err": {
+   "ma7": 8,
+   "persistence": 3
+  },
+  "picks": {
+   "ma7": 27,
+   "persistence": 22
+  },
+  "recounted": true
+ },
+ "2026-10-18": {
+  "actual": 21,
+  "err": {
+   "ma7": 3,
    "persistence": 2
   },
   "picks": {
    "ma7": 24,
-   "persistence": 5
-  }
+   "persistence": 19
+  },
+  "recounted": true
  },
- "2026-09-19": {
-  "actual": 4,
+ "2026-10-19": {
+  "actual": 44,
   "err": {
-   "ma7": 19,
+   "ma7": 20,
+   "persistence": 15
+  },
+  "picks": {
+   "ma7": 24,
+   "persistence": 29
+  },
+  "recounted": true
+ },
+ "2026-10-21": {
+  "actual": 42,
+  "err": {
+   "ma7": 17,
+   "persistence": 2
+  },
+  "picks": {
+   "ma7": 25,
+   "persistence": 44
+  },
+  "recounted": true
+ },
+ "2026-10-22": {
+  "actual": 42,
+  "err": {
+   "ma7": 13,
+   "persistence": 3
+  },
+  "picks": {
+   "ma7": 29,
+   "persistence": 45
+  },
+  "recounted": true
+ },
+ "2026-10-23": {
+  "actual": 46,
+  "err": {
+   "ma7": 14,
+   "persistence": 4
+  },
+  "picks": {
+   "ma7": 32,
+   "persistence": 42
+  },
+  "recounted": true
+ },
+ "2026-10-24": {
+  "actual": 41,
+  "err": {
+   "ma7": 6,
    "persistence": 1
   },
   "picks": {
-   "ma7": 23,
-   "persistence": 3
-  }
+   "ma7": 35,
+   "persistence": 42
+  },
+  "recounted": true
  },
- "2026-09-20": {
-  "actual": 3,
+ "2026-10-25": {
+  "actual": 30,
+  "err": {
+   "ma7": 8,
+   "persistence": 16
+  },
+  "picks": {
+   "ma7": 38,
+   "persistence": 46
+  },
+  "recounted": true
+ },
+ "2026-10-26": {
+  "actual": 34,
+  "err": {
+   "ma7": 6,
+   "persistence": 7
+  },
+  "picks": {
+   "ma7": 40,
+   "persistence": 41
+  },
+  "recounted": true
+ },
+ "2026-10-28": {
+  "actual": 12,
+  "err": {
+   "ma7": 28,
+   "persistence": 22
+  },
+  "picks": {
+   "ma7": 40,
+   "persistence": 34
+  },
+  "recounted": true
+ },
+ "2026-10-29": {
+  "actual": 29,
+  "err": {
+   "ma7": 8,
+   "persistence": 2
+  },
+  "picks": {
+   "ma7": 37,
+   "persistence": 27
+  },
+  "recounted": true
+ },
+ "2026-10-30": {
+  "actual": 36,
+  "err": {
+   "ma7": 3,
+   "persistence": 24
+  },
+  "picks": {
+   "ma7": 33,
+   "persistence": 12
+  },
+  "recounted": true
+ },
+ "2026-10-31": {
+  "actual": 35,
+  "err": {
+   "ma7": 4,
+   "persistence": 6
+  },
+  "picks": {
+   "ma7": 31,
+   "persistence": 29
+  },
+  "recounted": true
+ },
+ "2026-11-01": {
+  "actual": 23,
+  "err": {
+   "ma7": 7,
+   "persistence": 13
+  },
+  "picks": {
+   "ma7": 30,
+   "persistence": 36
+  },
+  "recounted": true
+ },
+ "2026-11-02": {
+  "actual": 28,
+  "err": {
+   "ma7": 1,
+   "persistence": 7
+  },
+  "picks": {
+   "ma7": 29,
+   "persistence": 35
+  },
+  "recounted": true
+ },
+ "2026-11-03": {
+  "actual": 35,
+  "err": {
+   "ma7": 7,
+   "persistence": 12
+  },
+  "picks": {
+   "ma7": 28,
+   "persistence": 23
+  },
+  "recounted": true
+ },
+ "2026-11-04": {
+  "actual": 28,
+  "err": {
+   "ma7": 1,
+   "persistence": 0
+  },
+  "picks": {
+   "ma7": 27,
+   "persistence": 28
+  },
+  "recounted": true
+ },
+ "2026-11-05": {
+  "actual": 23,
+  "err": {
+   "ma7": 5,
+   "persistence": 12
+  },
+  "picks": {
+   "ma7": 28,
+   "persistence": 35
+  },
+  "recounted": true
+ },
+ "2026-11-06": {
+  "actual": 37,
+  "err": {
+   "ma7": 6,
+   "persistence": 9
+  },
+  "picks": {
+   "ma7": 31,
+   "persistence": 28
+  },
+  "recounted": true
+ },
+ "2026-11-07": {
+  "actual": 39,
+  "err": {
+   "ma7": 9,
+   "persistence": 16
+  },
+  "picks": {
+   "ma7": 30,
+   "persistence": 23
+  },
+  "recounted": true
+ },
+ "2026-11-08": {
+  "actual": 42,
+  "err": {
+   "ma7": 12,
+   "persistence": 5
+  },
+  "picks": {
+   "ma7": 30,
+   "persistence": 37
+  },
+  "recounted": true
+ },
+ "2026-11-09": {
+  "actual": 37,
+  "err": {
+   "ma7": 7,
+   "persistence": 2
+  },
+  "picks": {
+   "ma7": 30,
+   "persistence": 39
+  },
+  "recounted": true
+ },
+ "2026-11-10": {
+  "actual": 25,
+  "err": {
+   "ma7": 8,
+   "persistence": 17
+  },
+  "picks": {
+   "ma7": 33,
+   "persistence": 42
+  },
+  "recounted": true
+ },
+ "2026-11-11": {
+  "actual": 77,
+  "err": {
+   "ma7": 43,
+   "persistence": 40
+  },
+  "picks": {
+   "ma7": 34,
+   "persistence": 37
+  },
+  "recounted": true
+ },
+ "2026-11-12": {
+  "actual": 0,
+  "err": {
+   "ma7": 33,
+   "persistence": 25
+  },
+  "picks": {
+   "ma7": 33,
+   "persistence": 25
+  },
+  "recounted": true
+ },
+ "2026-11-13": {
+  "actual": 40,
+  "err": {
+   "ma7": 0,
+   "persistence": 37
+  },
+  "picks": {
+   "ma7": 40,
+   "persistence": 77
+  },
+  "recounted": true
+ },
+ "2026-11-14": {
+  "actual": 36,
+  "err": {
+   "ma7": 1,
+   "persistence": 36
+  },
+  "picks": {
+   "ma7": 37,
+   "persistence": 0
+  },
+  "recounted": true
+ },
+ "2026-11-15": {
+  "actual": 22,
   "err": {
    "ma7": 15,
-   "persistence": 0
+   "persistence": 18
+  },
+  "picks": {
+   "ma7": 37,
+   "persistence": 40
+  },
+  "recounted": true
+ },
+ "2026-11-16": {
+  "actual": 27,
+  "err": {
+   "ma7": 10,
+   "persistence": 9
+  },
+  "picks": {
+   "ma7": 37,
+   "persistence": 36
+  },
+  "recounted": true
+ },
+ "2026-11-17": {
+  "actual": 23,
+  "err": {
+   "ma7": 11,
+   "persistence": 1
+  },
+  "picks": {
+   "ma7": 34,
+   "persistence": 22
+  },
+  "recounted": true
+ },
+ "2026-11-18": {
+  "actual": 28,
+  "err": {
+   "ma7": 4,
+   "persistence": 1
+  },
+  "picks": {
+   "ma7": 32,
+   "persistence": 27
+  },
+  "recounted": true
+ },
+ "2026-11-19": {
+  "actual": 15,
+  "err": {
+   "ma7": 17,
+   "persistence": 8
+  },
+  "picks": {
+   "ma7": 32,
+   "persistence": 23
+  },
+  "recounted": true
+ },
+ "2026-11-20": {
+  "actual": 25,
+  "err": {
+   "ma7": 0,
+   "persistence": 3
+  },
+  "picks": {
+   "ma7": 25,
+   "persistence": 28
+  },
+  "recounted": true
+ },
+ "2026-11-21": {
+  "actual": 14,
+  "err": {
+   "ma7": 13,
+   "persistence": 1
+  },
+  "picks": {
+   "ma7": 27,
+   "persistence": 15
+  },
+  "recounted": true
+ },
+ "2026-11-22": {
+  "actual": 10,
+  "err": {
+   "ma7": 15,
+   "persistence": 15
+  },
+  "picks": {
+   "ma7": 25,
+   "persistence": 25
+  },
+  "recounted": true
+ },
+ "2026-11-23": {
+  "actual": 23,
+  "err": {
+   "ma7": 1,
+   "persistence": 9
+  },
+  "picks": {
+   "ma7": 22,
+   "persistence": 14
+  },
+  "recounted": true
+ },
+ "2026-11-24": {
+  "actual": 23,
+  "err": {
+   "ma7": 3,
+   "persistence": 13
+  },
+  "picks": {
+   "ma7": 20,
+   "persistence": 10
+  },
+  "recounted": true
+ },
+ "2026-11-25": {
+  "actual": 16,
+  "err": {
+   "ma7": 4,
+   "persistence": 7
+  },
+  "picks": {
+   "ma7": 20,
+   "persistence": 23
+  },
+  "recounted": true
+ },
+ "2026-11-26": {
+  "actual": 26,
+  "err": {
+   "ma7": 6,
+   "persistence": 3
+  },
+  "picks": {
+   "ma7": 20,
+   "persistence": 23
+  },
+  "recounted": true
+ },
+ "2026-11-27": {
+  "actual": 19,
+  "err": {
+   "ma7": 1,
+   "persistence": 3
   },
   "picks": {
    "ma7": 18,
-   "persistence": 3
-  }
+   "persistence": 16
+  },
+  "recounted": true
  },
- "2026-09-21": {
-  "actual": 0,
+ "2026-11-28": {
+  "actual": 17,
   "err": {
-   "ma7": 15,
-   "persistence": 4
+   "ma7": 3,
+   "persistence": 9
   },
   "picks": {
-   "ma7": 15,
-   "persistence": 4
-  }
- },
- "2026-09-23": {
-  "actual": 1,
-  "err": {
-   "ma7": 13,
-   "persistence": 0
+   "ma7": 20,
+   "persistence": 26
   },
-  "picks": {
-   "ma7": 14,
-   "persistence": 1
-  }
+  "recounted": true
  },
- "2026-09-25": {
-  "actual": 1,
+ "2026-11-29": {
+  "actual": 17,
   "err": {
-   "ma7": 9,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 10,
-   "persistence": 1
-  }
- },
- "2026-09-26": {
-  "actual": 1,
-  "err": {
-   "ma7": 11,
-   "persistence": 3
-  },
-  "picks": {
-   "ma7": 12,
-   "persistence": 4
-  }
- },
- "2026-09-27": {
-  "actual": 1,
-  "err": {
-   "ma7": 11,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 12,
-   "persistence": 1
-  }
- },
- "2026-09-28": {
-  "actual": 2,
-  "err": {
-   "ma7": 5,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 7,
-   "persistence": 1
-  }
- },
- "2026-09-29": {
-  "actual": 1,
-  "err": {
-   "ma7": 6,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 7,
-   "persistence": 1
-  }
- },
- "2026-09-30": {
-  "actual": 0,
-  "err": {
-   "ma7": 9,
+   "ma7": 2,
    "persistence": 2
   },
   "picks": {
-   "ma7": 9,
-   "persistence": 2
-  }
+   "ma7": 19,
+   "persistence": 19
+  },
+  "recounted": true
  },
- "2026-10-01": {
-  "actual": 0,
+ "2026-11-30": {
+  "actual": 18,
   "err": {
-   "ma7": 10,
+   "ma7": 1,
    "persistence": 1
   },
   "picks": {
-   "ma7": 10,
-   "persistence": 1
-  }
- },
- "2026-10-02": {
-  "actual": 1,
-  "err": {
-   "ma7": 11,
-   "persistence": 1
+   "ma7": 19,
+   "persistence": 17
   },
-  "picks": {
-   "ma7": 12,
-   "persistence": 2
-  }
+  "recounted": true
  },
- "2026-10-03": {
-  "actual": 0,
-  "err": {
-   "ma7": 11,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 11,
-   "persistence": 1
-  }
- },
- "2026-10-04": {
-  "actual": 1,
-  "err": {
-   "ma7": 9,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 10,
-   "persistence": 1
-  }
- },
- "2026-10-05": {
-  "actual": 0,
-  "err": {
-   "ma7": 8,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 8,
-   "persistence": 1
-  }
- },
- "2026-10-06": {
-  "actual": 1,
-  "err": {
-   "ma7": 5,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 6,
-   "persistence": 1
-  }
- },
- "2026-10-07": {
-  "actual": 2,
+ "2026-12-01": {
+  "actual": 16,
   "err": {
    "ma7": 4,
-   "persistence": 0
+   "persistence": 1
   },
   "picks": {
-   "ma7": 6,
-   "persistence": 2
-  }
+   "ma7": 20,
+   "persistence": 17
+  },
+  "recounted": true
  },
- "2026-10-08": {
-  "actual": 3,
+ "2026-12-02": {
+  "actual": 23,
+  "err": {
+   "ma7": 4,
+   "persistence": 5
+  },
+  "picks": {
+   "ma7": 19,
+   "persistence": 18
+  },
+  "recounted": true
+ },
+ "2026-12-03": {
+  "actual": 18,
   "err": {
    "ma7": 0,
    "persistence": 2
   },
   "picks": {
-   "ma7": 3,
-   "persistence": 1
-  }
- },
- "2026-10-09": {
-  "actual": 0,
-  "err": {
-   "ma7": 5,
-   "persistence": 2
-  },
-  "picks": {
-   "ma7": 5,
-   "persistence": 2
-  }
- },
- "2026-10-10": {
-  "actual": 1,
-  "err": {
-   "ma7": 5,
-   "persistence": 2
-  },
-  "picks": {
-   "ma7": 6,
-   "persistence": 3
-  }
- },
- "2026-10-11": {
-  "actual": 0,
-  "err": {
-   "ma7": 10,
-   "persistence": 6
-  },
-  "picks": {
-   "ma7": 10,
-   "persistence": 6
-  }
- },
- "2026-10-12": {
-  "actual": 1,
-  "err": {
-   "ma7": 9,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 10,
-   "persistence": 1
-  }
- },
- "2026-10-13": {
-  "actual": 1,
-  "err": {
-   "ma7": 11,
-   "persistence": 5
-  },
-  "picks": {
-   "ma7": 12,
-   "persistence": 6
-  }
- },
- "2026-10-14": {
-  "actual": 1,
-  "err": {
-   "ma7": 8,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 9,
-   "persistence": 1
-  }
- },
- "2026-10-15": {
-  "actual": 2,
-  "err": {
-   "ma7": 7,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 9,
-   "persistence": 1
-  }
- },
- "2026-10-16": {
-  "actual": 0,
-  "err": {
-   "ma7": 10,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 10,
-   "persistence": 1
-  }
- },
- "2026-10-18": {
-  "actual": 5,
-  "err": {
-   "ma7": 4,
-   "persistence": 2
-  },
-  "picks": {
-   "ma7": 9,
-   "persistence": 3
-  }
- },
- "2026-10-19": {
-  "actual": 4,
-  "err": {
-   "ma7": 4,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 8,
-   "persistence": 3
-  }
- },
- "2026-10-21": {
-  "actual": 1,
-  "err": {
-   "ma7": 9,
-   "persistence": 3
-  },
-  "picks": {
-   "ma7": 10,
-   "persistence": 4
-  }
- },
- "2026-10-22": {
-  "actual": 1,
-  "err": {
-   "ma7": 11,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 12,
-   "persistence": 2
-  }
- },
- "2026-10-23": {
-  "actual": 1,
-  "err": {
-   "ma7": 12,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 13,
-   "persistence": 1
-  }
- },
- "2026-10-24": {
-  "actual": 7,
-  "err": {
-   "ma7": 8,
-   "persistence": 6
-  },
-  "picks": {
-   "ma7": 15,
-   "persistence": 1
-  }
- },
- "2026-10-25": {
-  "actual": 5,
-  "err": {
-   "ma7": 17,
-   "persistence": 3
-  },
-  "picks": {
-   "ma7": 22,
-   "persistence": 8
-  }
- },
- "2026-10-26": {
-  "actual": 2,
-  "err": {
-   "ma7": 21,
-   "persistence": 5
-  },
-  "picks": {
-   "ma7": 23,
-   "persistence": 7
-  }
- },
- "2026-10-28": {
-  "actual": 3,
-  "err": {
-   "ma7": 17,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 20,
-   "persistence": 2
-  }
- },
- "2026-10-29": {
-  "actual": 0,
-  "err": {
-   "ma7": 17,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 17,
-   "persistence": 1
-  }
- },
- "2026-10-30": {
-  "actual": 0,
-  "err": {
-   "ma7": 14,
-   "persistence": 3
-  },
-  "picks": {
-   "ma7": 14,
-   "persistence": 3
-  }
- },
- "2026-10-31": {
-  "actual": 1,
-  "err": {
-   "ma7": 17,
-   "persistence": 5
-  },
-  "picks": {
    "ma7": 18,
-   "persistence": 6
-  }
- },
- "2026-11-01": {
-  "actual": 0,
-  "err": {
-   "ma7": 16,
-   "persistence": 6
+   "persistence": 16
   },
-  "picks": {
-   "ma7": 16,
-   "persistence": 6
-  }
+  "recounted": true
  },
- "2026-11-02": {
-  "actual": 0,
-  "err": {
-   "ma7": 11,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 11,
-   "persistence": 1
-  }
- },
- "2026-11-03": {
-  "actual": 0,
-  "err": {
-   "ma7": 14,
-   "persistence": 5
-  },
-  "picks": {
-   "ma7": 14,
-   "persistence": 5
-  }
- },
- "2026-11-04": {
-  "actual": 2,
-  "err": {
-   "ma7": 14,
-   "persistence": 2
-  },
-  "picks": {
-   "ma7": 16,
-   "persistence": 4
-  }
- },
- "2026-11-05": {
-  "actual": 4,
-  "err": {
-   "ma7": 13,
-   "persistence": 3
-  },
-  "picks": {
-   "ma7": 17,
-   "persistence": 1
-  }
- },
- "2026-11-06": {
-  "actual": 4,
-  "err": {
-   "ma7": 8,
-   "persistence": 2
-  },
-  "picks": {
-   "ma7": 12,
-   "persistence": 2
-  }
- },
- "2026-11-07": {
-  "actual": 10,
+ "2026-12-04": {
+  "actual": 14,
   "err": {
    "ma7": 5,
-   "persistence": 6
-  },
-  "picks": {
-   "ma7": 15,
-   "persistence": 4
-  }
- },
- "2026-11-08": {
-  "actual": 2,
-  "err": {
-   "ma7": 10,
-   "persistence": 2
-  },
-  "picks": {
-   "ma7": 12,
-   "persistence": 4
-  }
- },
- "2026-11-09": {
-  "actual": 1,
-  "err": {
-   "ma7": 14,
    "persistence": 9
   },
   "picks": {
-   "ma7": 15,
-   "persistence": 10
-  }
- },
- "2026-11-10": {
-  "actual": 3,
-  "err": {
-   "ma7": 14,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 17,
-   "persistence": 2
-  }
- },
- "2026-11-11": {
-  "actual": 0,
-  "err": {
-   "ma7": 18,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 18,
-   "persistence": 1
-  }
- },
- "2026-11-12": {
-  "actual": 0,
-  "err": {
-   "ma7": 20,
-   "persistence": 3
-  },
-  "picks": {
-   "ma7": 20,
-   "persistence": 3
-  }
- },
- "2026-11-13": {
-  "actual": 1,
-  "err": {
-   "ma7": 25,
-   "persistence": 6
-  },
-  "picks": {
-   "ma7": 26,
-   "persistence": 7
-  }
- },
- "2026-11-14": {
-  "actual": 0,
-  "err": {
-   "ma7": 26,
-   "persistence": 7
-  },
-  "picks": {
-   "ma7": 26,
-   "persistence": 7
-  }
- },
- "2026-11-15": {
-  "actual": 0,
-  "err": {
    "ma7": 19,
-   "persistence": 1
+   "persistence": 23
   },
-  "picks": {
-   "ma7": 19,
-   "persistence": 1
-  }
- },
- "2026-11-16": {
-  "actual": 0,
-  "err": {
-   "ma7": 22,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 22,
-   "persistence": 1
-  }
- },
- "2026-11-17": {
-  "actual": 0,
-  "err": {
-   "ma7": 19,
-   "persistence": 6
-  },
-  "picks": {
-   "ma7": 19,
-   "persistence": 6
-  }
- },
- "2026-11-18": {
-  "actual": 0,
-  "err": {
-   "ma7": 16,
-   "persistence": 3
-  },
-  "picks": {
-   "ma7": 16,
-   "persistence": 3
-  }
- },
- "2026-11-19": {
-  "actual": 0,
-  "err": {
-   "ma7": 15,
-   "persistence": 3
-  },
-  "picks": {
-   "ma7": 15,
-   "persistence": 3
-  }
- },
- "2026-11-20": {
-  "actual": 1,
-  "err": {
-   "ma7": 12,
-   "persistence": 2
-  },
-  "picks": {
-   "ma7": 13,
-   "persistence": 3
-  }
- },
- "2026-11-21": {
-  "actual": 0,
-  "err": {
-   "ma7": 13,
-   "persistence": 4
-  },
-  "picks": {
-   "ma7": 13,
-   "persistence": 4
-  }
- },
- "2026-11-22": {
-  "actual": 0,
-  "err": {
-   "ma7": 12,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 12,
-   "persistence": 1
-  }
- },
- "2026-11-23": {
-  "actual": 1,
-  "err": {
-   "ma7": 9,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 10,
-   "persistence": 1
-  }
- },
- "2026-11-24": {
-  "actual": 1,
-  "err": {
-   "ma7": 9,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 10,
-   "persistence": 1
-  }
- },
- "2026-11-25": {
-  "actual": 0,
-  "err": {
-   "ma7": 8,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 8,
-   "persistence": 1
-  }
- },
- "2026-11-26": {
-  "actual": 0,
-  "err": {
-   "ma7": 6,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 6,
-   "persistence": 1
-  }
- },
- "2026-11-27": {
-  "actual": 0,
-  "err": {
-   "ma7": 8,
-   "persistence": 2
-  },
-  "picks": {
-   "ma7": 8,
-   "persistence": 2
-  }
- },
- "2026-11-28": {
-  "actual": 0,
-  "err": {
-   "ma7": 8,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 8,
-   "persistence": 1
-  }
- },
- "2026-11-29": {
-  "actual": 2,
-  "err": {
-   "ma7": 5,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 7,
-   "persistence": 3
-  }
- },
- "2026-11-30": {
-  "actual": 2,
-  "err": {
-   "ma7": 6,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 8,
-   "persistence": 1
-  }
- },
- "2026-12-01": {
-  "actual": 2,
-  "err": {
-   "ma7": 4,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 6,
-   "persistence": 2
-  }
- },
- "2026-12-02": {
-  "actual": 3,
-  "err": {
-   "ma7": 3,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 6,
-   "persistence": 2
-  }
- },
- "2026-12-03": {
-  "actual": 1,
-  "err": {
-   "ma7": 7,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 8,
-   "persistence": 2
-  }
- },
- "2026-12-04": {
-  "actual": 3,
-  "err": {
-   "ma7": 7,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 10,
-   "persistence": 3
-  }
+  "recounted": true
  },
  "2026-12-05": {
-  "actual": 1,
+  "actual": 12,
   "err": {
-   "ma7": 8,
-   "persistence": 0
+   "ma7": 6,
+   "persistence": 6
   },
   "picks": {
-   "ma7": 9,
-   "persistence": 1
-  }
+   "ma7": 18,
+   "persistence": 18
+  },
+  "recounted": true
  },
  "2026-12-06": {
-  "actual": 1,
+  "actual": 22,
   "err": {
-   "ma7": 8,
-   "persistence": 2
+   "ma7": 4,
+   "persistence": 8
   },
   "picks": {
-   "ma7": 9,
-   "persistence": 3
-  }
+   "ma7": 18,
+   "persistence": 14
+  },
+  "recounted": true
  },
  "2026-12-07": {
-  "actual": 1,
+  "actual": 20,
   "err": {
-   "ma7": 8,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 9,
-   "persistence": 1
-  }
- },
- "2026-12-08": {
-  "actual": 1,
-  "err": {
-   "ma7": 7,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 8,
-   "persistence": 1
-  }
- },
- "2026-12-09": {
-  "actual": 1,
-  "err": {
-   "ma7": 7,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 8,
-   "persistence": 1
-  }
- },
- "2026-12-10": {
-  "actual": 1,
-  "err": {
-   "ma7": 10,
-   "persistence": 0
-  },
-  "picks": {
-   "ma7": 11,
-   "persistence": 1
-  }
- },
- "2026-12-11": {
-  "actual": 2,
-  "err": {
-   "ma7": 8,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 10,
-   "persistence": 1
-  }
- },
- "2026-12-12": {
-  "actual": 0,
-  "err": {
-   "ma7": 13,
-   "persistence": 1
-  },
-  "picks": {
-   "ma7": 13,
-   "persistence": 1
-  }
- },
- "2026-12-13": {
-  "actual": 0,
-  "err": {
-   "ma7": 14,
-   "persistence": 2
-  },
-  "picks": {
-   "ma7": 14,
-   "persistence": 2
-  }
- },
- "2026-12-14": {
-  "actual": 0,
-  "err": {
-   "ma7": 17,
-   "persistence": 4
-  },
-  "picks": {
-   "ma7": 17,
-   "persistence": 4
-  }
- },
- "2026-12-15": {
-  "actual": 1,
-  "err": {
-   "ma7": 13,
-   "persistence": 4
-  },
-  "picks": {
-   "ma7": 14,
-   "persistence": 5
-  }
- },
- "2026-12-16": {
-  "actual": 2,
-  "err": {
-   "ma7": 15,
+   "ma7": 3,
    "persistence": 8
   },
   "picks": {
    "ma7": 17,
+   "persistence": 12
+  },
+  "recounted": true
+ },
+ "2026-12-08": {
+  "actual": 17,
+  "err": {
+   "ma7": 1,
+   "persistence": 5
+  },
+  "picks": {
+   "ma7": 18,
+   "persistence": 22
+  },
+  "recounted": true
+ },
+ "2026-12-09": {
+  "actual": 34,
+  "err": {
+   "ma7": 16,
+   "persistence": 14
+  },
+  "picks": {
+   "ma7": 18,
+   "persistence": 20
+  },
+  "recounted": true
+ },
+ "2026-12-11": {
+  "actual": 51,
+  "err": {
+   "ma7": 31,
+   "persistence": 17
+  },
+  "picks": {
+   "ma7": 20,
+   "persistence": 34
+  },
+  "recounted": true
+ },
+ "2026-12-12": {
+  "actual": 24,
+  "err": {
+   "ma7": 4,
    "persistence": 10
-  }
+  },
+  "picks": {
+   "ma7": 20,
+   "persistence": 34
+  },
+  "recounted": true
+ },
+ "2026-12-13": {
+  "actual": 21,
+  "err": {
+   "ma7": 3,
+   "persistence": 30
+  },
+  "picks": {
+   "ma7": 24,
+   "persistence": 51
+  },
+  "recounted": true
+ },
+ "2026-12-14": {
+  "actual": 26,
+  "err": {
+   "ma7": 0,
+   "persistence": 2
+  },
+  "picks": {
+   "ma7": 26,
+   "persistence": 24
+  },
+  "recounted": true
+ },
+ "2026-12-15": {
+  "actual": 35,
+  "err": {
+   "ma7": 8,
+   "persistence": 14
+  },
+  "picks": {
+   "ma7": 27,
+   "persistence": 21
+  },
+  "recounted": true
+ },
+ "2026-12-16": {
+  "actual": 35,
+  "err": {
+   "ma7": 7,
+   "persistence": 9
+  },
+  "picks": {
+   "ma7": 28,
+   "persistence": 26
+  },
+  "recounted": true
  },
  "2026-12-17": {
-  "actual": 2,
+  "actual": 46,
   "err": {
-   "ma7": 12,
-   "persistence": 1
+   "ma7": 16,
+   "persistence": 11
   },
   "picks": {
-   "ma7": 14,
-   "persistence": 1
-  }
+   "ma7": 30,
+   "persistence": 35
+  },
+  "recounted": true
  },
  "2026-12-18": {
-  "actual": 1,
+  "actual": 36,
   "err": {
-   "ma7": 13,
+   "ma7": 4,
    "persistence": 1
   },
   "picks": {
-   "ma7": 14,
-   "persistence": 2
-  }
+   "ma7": 32,
+   "persistence": 35
+  },
+  "recounted": true
  },
  "2026-12-20": {
-  "actual": 0,
+  "actual": 10,
   "err": {
-   "ma7": 14,
-   "persistence": 1
+   "ma7": 22,
+   "persistence": 26
   },
   "picks": {
-   "ma7": 14,
-   "persistence": 1
-  }
+   "ma7": 32,
+   "persistence": 36
+  },
+  "recounted": true
  },
  "2026-12-21": {
-  "actual": 0,
+  "actual": 14,
   "err": {
-   "ma7": 11,
-   "persistence": 2
+   "ma7": 21,
+   "persistence": 30
   },
   "picks": {
-   "ma7": 11,
-   "persistence": 2
-  }
+   "ma7": 35,
+   "persistence": 44
+  },
+  "recounted": true
  },
  "2026-12-22": {
-  "actual": 1,
+  "actual": 31,
   "err": {
-   "ma7": 11,
-   "persistence": 2
+   "ma7": 2,
+   "persistence": 21
   },
   "picks": {
-   "ma7": 12,
-   "persistence": 3
-  }
+   "ma7": 33,
+   "persistence": 10
+  },
+  "recounted": true
  },
  "2026-12-23": {
-  "actual": 0,
+  "actual": 13,
   "err": {
-   "ma7": 10,
-   "persistence": 2
+   "ma7": 18,
+   "persistence": 1
   },
   "picks": {
-   "ma7": 10,
-   "persistence": 2
-  }
+   "ma7": 31,
+   "persistence": 14
+  },
+  "recounted": true
  },
  "2026-12-24": {
-  "actual": 0,
+  "actual": 5,
   "err": {
-   "ma7": 10,
-   "persistence": 1
+   "ma7": 26,
+   "persistence": 26
   },
   "picks": {
-   "ma7": 10,
-   "persistence": 1
-  }
+   "ma7": 31,
+   "persistence": 31
+  },
+  "recounted": true
  },
  "2026-12-25": {
-  "actual": 0,
+  "actual": 16,
   "err": {
    "ma7": 12,
-   "persistence": 1
+   "persistence": 3
   },
   "picks": {
-   "ma7": 12,
-   "persistence": 1
-  }
+   "ma7": 28,
+   "persistence": 13
+  },
+  "recounted": true
  },
  "2026-12-26": {
-  "actual": 0,
+  "actual": 6,
   "err": {
-   "ma7": 10,
-   "persistence": 2
+   "ma7": 16,
+   "persistence": 1
   },
   "picks": {
-   "ma7": 10,
-   "persistence": 2
-  }
+   "ma7": 22,
+   "persistence": 5
+  },
+  "recounted": true
  },
  "2026-12-27": {
-  "actual": 0,
+  "actual": 7,
   "err": {
-   "ma7": 7,
-   "persistence": 1
+   "ma7": 12,
+   "persistence": 9
   },
   "picks": {
-   "ma7": 7,
-   "persistence": 1
-  }
+   "ma7": 19,
+   "persistence": 16
+  },
+  "recounted": true
  },
  "2026-12-28": {
-  "actual": 0,
+  "actual": 8,
   "err": {
    "ma7": 6,
    "persistence": 2
   },
   "picks": {
-   "ma7": 6,
-   "persistence": 2
-  }
+   "ma7": 14,
+   "persistence": 6
+  },
+  "recounted": true
  },
  "2026-12-29": {
-  "actual": 0,
+  "actual": 14,
   "err": {
-   "ma7": 4,
-   "persistence": 1
+   "ma7": 1,
+   "persistence": 7
   },
   "picks": {
-   "ma7": 4,
-   "persistence": 1
-  }
+   "ma7": 13,
+   "persistence": 7
+  },
+  "recounted": true
  },
  "2026-12-30": {
-  "actual": 0,
+  "actual": 17,
   "err": {
-   "ma7": 6,
-   "persistence": 4
+   "ma7": 5,
+   "persistence": 9
   },
   "picks": {
-   "ma7": 6,
-   "persistence": 4
-  }
+   "ma7": 12,
+   "persistence": 8
+  },
+  "recounted": true
  },
  "2026-12-31": {
-  "actual": 0,
+  "actual": 16,
   "err": {
    "ma7": 6,
-   "persistence": 1
+   "persistence": 2
   },
   "picks": {
-   "ma7": 6,
-   "persistence": 1
-  }
+   "ma7": 10,
+   "persistence": 14
+  },
+  "recounted": true
  }
 }

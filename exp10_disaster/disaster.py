@@ -9,6 +9,8 @@
 に該当する、こちらが継続することで初めて生まれる資産。
 
 - 予測対象: 翌日(UTC)に新規登録される**山火事(WF)イベント数**（全球・最頻カテゴリ）
+  数えるのは GDACS に**登録された日**（gdacs:dateadded）。2026-12-31 までは燃え始めた日（fromdate）で数えていて、
+  登録は燃え始めの2日〜2週間後なので、採点の時に約18分の1しか載っていなかった（2027-01-01 に数え直した・Haruki 決定）
 - 提出: 毎日 07:00 JST（＝前日UTCの締めの後）→ picks/ に凍結
 - 採点: 翌々日に、収集した履歴で確定
 - 脳死ベンチ: `persistence`（今日と同じ）／`ma7`（直近7日平均の四捨五入）
@@ -43,6 +45,8 @@ def fetch_events(rounds: int = 4, pause: int = 120) -> list:
     for r in range(rounds):
         try:
             x = _rt(RSS, interval=2.0, retries=4, ua=UA, timeout=60)
+            if "<item>" not in x:      # 中身が空の返事を「0件だった」と数えない
+                raise CollectError("返事は来たが、中身が空")
             break
         except CollectError as e:
             if r == rounds - 1:
@@ -116,12 +120,35 @@ def collect_or_keep():
         return hist, False
 
 
+def added_day(e) -> str | None:
+    """GDACS に登録された日(UTC)。全タグの保存を始める前（2026-08-17 まで）の一部のイベントには無い。"""
+    t = (e.get("raw") or {}).get("gdacs:dateadded")
+    try:
+        return str(datetime.strptime(t[:25].strip(), "%a, %d %b %Y %H:%M:%S").date()) if t else None
+    except ValueError:
+        return None
+
+
 def daily_counts(hist, etype=TARGET_TYPE) -> dict:
-    c = {}
+    """登録された日(UTC)ごとの件数。0件の日も入れる。今日(UTC)は途中なので入れない。
+    どの種類の災害も1件も登録されなかった日は、GDACS の登録が止まっていた日として外す（例: 2026-12-10）。"""
+    every, c = {}, {}
     for e in hist.values():
-        if e["type"] == etype:
-            c[e["from"]] = c.get(e["from"], 0) + 1
-    return c
+        d = added_day(e)
+        if d:
+            every[d] = every.get(d, 0) + 1
+            c[d] = c.get(d, 0) + (e["type"] == etype)
+    today = str(datetime.now(UTC).date())
+    return {d: c[d] for d in sorted(every) if d < today}
+
+
+def bench(counts: dict, today: str) -> dict:
+    """脳死ベンチ2種。today(UTC) より前の、確定した日だけで決まる。"""
+    settled = [d for d in sorted(counts) if d < today]
+    if not settled:
+        return {"persistence": 0, "ma7": 0}
+    last7 = [counts[d] for d in settled[-7:]]
+    return {"persistence": last7[-1], "ma7": round(sum(last7) / len(last7))}
 
 
 def submit(hist):
@@ -131,16 +158,11 @@ def submit(hist):
         print(f"提出 {target}: もう出した → 上書きしない")
         return
     counts = daily_counts(hist)
-    days = sorted(counts)
-    # 直近の確定日（今日UTCは未確定なので除く）
-    settled = [d for d in days if d < str(datetime.now(UTC).date())]
-    last = counts.get(settled[-1], 0) if settled else 0
-    ma7 = round(sum(counts.get(d, 0) for d in settled[-7:]) / max(1, len(settled[-7:]))) if settled else 0
-    picks = {"persistence": last, "ma7": ma7}
+    picks = bench(counts, str(datetime.now(UTC).date()))
     (HERE / "picks").mkdir(exist_ok=True)
     (HERE / "picks" / f"{target}.json").write_text(json.dumps(
         {"target": str(target), "submitted_at": now.isoformat(timespec="seconds"),
-         "type": TARGET_TYPE, "picks": picks, "history_days": len(settled)},
+         "type": TARGET_TYPE, "count_by": "dateadded", "picks": picks, "history_days": len(counts)},
         ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"提出 {target}（{TARGET_TYPE}件数）: {picks}")
 
@@ -154,10 +176,21 @@ def score(hist):
         day = f.stem
         if day >= today_utc or day in led:
             continue        # 当日UTCはまだ確定しない
-        actual = counts.get(day, 0)
-        p = json.loads(f.read_text())["picks"]
+        if day not in counts:
+            print(f"採点しない {day}: GDACS に1件も登録されなかった日（配信元が止まっていた）")
+            continue
+        actual = counts[day]
+        j = json.loads(f.read_text())
+        p = j["picks"]
+        if j.get("count_by") != "dateadded":
+            # 数え方を直す前の提出。ベンチは機械で決まるので、提出した時点で確定していた日だけを使って計算し直す。
+            # 凍結した picks のファイルは書き換えない
+            at = datetime.fromisoformat(j["submitted_at"]).astimezone(UTC)
+            p = bench(counts, str(at.date()))
         led[day] = {"actual": actual, "picks": p,
                     "err": {k: abs(v - actual) for k, v in p.items()}}
+        if j.get("count_by") != "dateadded":
+            led[day]["recounted"] = True
         print(f"採点 {day}: 実績 {actual}件 / 誤差 {led[day]['err']}")
     led_f.write_text(json.dumps(led, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     report(led, counts)
@@ -174,7 +207,10 @@ def report(led, counts):
         for n in names:
             e = [r["err"][n] for r in rows if n in r["err"]]
             lines.append(f"| {n} | {sum(e)/len(e):.2f} | {len(e)} |")
-        lines += ["", "注: まだ脳死ベンチ2種のみ。気象データと結合した機体は履歴が貯まってから投入する。判定日 n≥30。"]
+        n_re = sum(1 for r in rows if r.get("recounted"))
+        lines += ["", "注: まだ脳死ベンチ2種のみ。気象データと結合した機体は履歴が貯まってから投入する。判定日 n≥30。",
+                  f"注: 件数は GDACS に登録された日で数える。うち{n_re}日は、燃え始めた日で数えていた分を 2027-01 に数え直した"
+                  "（元の成績は `data/ledger_fromdate.json`。凍結した picks はそのまま）。"]
     else:
         lines += ["（初回の採点待ち）"]
     recent = sorted(counts)[-7:]
