@@ -1682,5 +1682,16 @@
    "openmeteo": 4.1,
    "persistence": 1.5
   }
+ },
+ "2027-01-01": {
+  "actual": 16.5,
+  "picks": {
+   "openmeteo": 15.0,
+   "persistence": 5.9
+  },
+  "err": {
+   "openmeteo": 1.5,
+   "persistence": 10.6
+  }
  }
 }
