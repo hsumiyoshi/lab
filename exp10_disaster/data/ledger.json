@@ -1426,5 +1426,17 @@
    "persistence": 14
   },
   "recounted": true
+ },
+ "2027-01-01": {
+  "actual": 18,
+  "err": {
+   "ma7": 8,
+   "persistence": 1
+  },
+  "picks": {
+   "ma7": 10,
+   "persistence": 17
+  },
+  "recounted": true
  }
 }
